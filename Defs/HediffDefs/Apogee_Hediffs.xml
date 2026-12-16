@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>Apogee_Endoskeleton</defName>
+    <label>силовой эндоскелет «Апогей»</label>
+    <description>Усиленный эндоскелет, закрепленный на позвоночнике. Встроенные гидравлические приводы увеличивают грузоподъемность, но повышают потребность в пище.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.62, 0.72, 0.82)</defaultLabelColor>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.08</MoveSpeed>
+          <HungerRateMultiplier>0.2</HungerRateMultiplier>
+          <BodyPartSharpArmor>6</BodyPartSharpArmor>
+          <CarryWeight>60</CarryWeight>
+          <CarryBulk>35</CarryBulk>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.75</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="Verse.HediffCompProperties_GiveAbility">
+        <abilityDefs>
+          <li>Apogee_HydroDash</li>
+          <li>Apogee_NeuroStim</li>
+        </abilityDefs>
+      </li>
+      <li Class="ApogeeImplants.HediffCompProperties_ApogeeCharges">
+        <maxCharges>3</maxCharges>
+        <rechargeTicks>2400</rechargeTicks>
+      </li>
+      <li Class="ApogeeImplants.HediffCompProperties_StimOverload" />
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>Apogee_NeuroStimActive</defName>
+    <label>нейро-стимуляция</label>
+    <description>Временный нейрохимический разгон.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li>
+        <minSeverity>0</minSeverity>
+        <statOffsets>
+          <MoveSpeed>0.6</MoveSpeed>
+          <AimingDelayFactor>-0.5</AimingDelayFactor>
+          <ReloadSpeed>0.5</ReloadSpeed>
+          <Suppressability>-1</Suppressability>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>0.5</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="Verse.HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600</disappearsAfterTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>Apogee_OverloadTierOne</defName>
+    <label>нейронная перегрузка I</label>
+    <description>Нейростимуляция вызвала перегрузку: сознание снижено, возможен срыв.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.15</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>Apogee_OverloadTierTwo</defName>
+    <label>нейронная перегрузка II</label>
+    <description>Тяжелая нейронная перегрузка вызывает слабость и разрыв капилляров.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.3</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>Tandem_IsotopePump</defName>
+    <label>изотопный суб-насос «Тандем»</label>
+    <description>Сердечный насос с резервным микронасосом. Поддерживает кровообращение под нагрузкой и автоматически пережимает поврежденные сосуды. Рабочее давление: 12 МПа.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <statOffsets>
+          <PainShockThreshold>0.2</PainShockThreshold>
+          <HungerRateMultiplier>0.3</HungerRateMultiplier>
+          <BedRestEffectiveness>-0.15</BedRestEffectiveness>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>BloodPumping</capacity>
+            <offset>0.35</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="ApogeeImplants.HediffCompProperties_TandemPump" />
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>Tandem_BleedClamp</defName>
+    <label>аварийный гемостаз</label>
+    <description>Автоматические клапаны временно снижают скорость кровотечения.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="Verse.HediffCompProperties_Disappears">
+        <disappearsAfterTicks>120</disappearsAfterTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>Tandem_Adrenaline</defName>
+    <label>аварийный впрыск</label>
+    <description>Экстренный впрыск реагентов временно поддерживает сознание и подавляет боль.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <statOffsets>
+          <PainShockThreshold>0.75</PainShockThreshold>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>0.25</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="Verse.HediffCompProperties_Disappears">
+        <disappearsAfterTicks>900</disappearsAfterTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>Tandem_CircuitEmergency</defName>
+    <label>аварийный режим контура</label>
+    <description>После аварийного впрыска насос стабилизирует давление. Побочные эффекты: слабость и снижение сознания.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>-0.1</MoveSpeed>
+          <WorkSpeedGlobal>-0.1</WorkSpeedGlobal>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.15</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="Verse.HediffCompProperties_Disappears">
+        <disappearsAfterTicks>15000</disappearsAfterTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>Flow_NeuroReactor</defName>
+    <label>нейро-реактор «Поток»</label>
+    <description>Ускоряет нейронные связи и глобальную работу. Убийства в бою запускают кратковременный боевой разгон.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <statOffsets>
+          <WorkSpeedGlobal>0.15</WorkSpeedGlobal>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>0.25</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="Verse.HediffCompProperties_GiveAbility">
+        <abilityDef>Flow_ManualSurge</abilityDef>
+      </li>
+      <li Class="ApogeeImplants.HediffCompProperties_FlowSurge" />
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>Flow_Surge</defName>
+    <label>боевой разгон</label>
+    <description>Боевой нейронный разгон повышает скорость реакции и мастерство обращения с оружием.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <statOffsets>
+          <ShootingAccuracyPawn>0.25</ShootingAccuracyPawn>
+          <MeleeHitChance>0.25</MeleeHitChance>
+          <PainShockThreshold>0.1</PainShockThreshold>
+          <ReloadSpeed>0.25</ReloadSpeed>
+          <AimingDelayFactor>-0.25</AimingDelayFactor>
+          <CE_RangedWeapon_RecoilMultiplier>-0.25</CE_RangedWeapon_RecoilMultiplier>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>0.25</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="Verse.HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1200</disappearsAfterTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>Flow_NeuroExhaustion</defName>
+    <label>нейро-истощение</label>
+    <description>Резкое падение стимуляции вызывает сильную мигрень и замедляет работу.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <stages>
+      <li>
+        <statOffsets>
+          <WorkSpeedGlobal>-0.15</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="Verse.HediffCompProperties_Disappears">
+        <disappearsAfterTicks>7500</disappearsAfterTicks>
+      </li>
+    </comps>
+  </HediffDef>
+</Defs>

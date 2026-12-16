@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef ParentName="Recipe_Surgery">
+    <defName>Apogee_InstallEndoskeleton</defName>
+    <label>установить эндоскелет «Апогей»</label>
+    <description>Установить силовой эндоскелет на позвоночник.</description>
+    <jobString>устанавливает эндоскелет</jobString>
+    <workAmount>12000</workAmount>
+    <workSkill>Medicine</workSkill>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Apogee_EndoskeletonItem</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentSpacer</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Apogee_EndoskeletonItem</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Spine</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>Apogee_Endoskeleton</addsHediff>
+    <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+    <surgerySuccessChanceFactor>0.8</surgerySuccessChanceFactor>
+  </RecipeDef>
+
+  <RecipeDef ParentName="Recipe_Surgery">
+    <defName>Tandem_InstallPump</defName>
+    <label>установить суб-насос «Тандем»</label>
+    <description>Заменить сердце изотопным суб-насосом.</description>
+    <jobString>устанавливает суб-насос</jobString>
+    <workAmount>14000</workAmount>
+    <workSkill>Medicine</workSkill>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Tandem_IsotopePumpItem</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentSpacer</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Tandem_IsotopePumpItem</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Heart</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>Tandem_IsotopePump</addsHediff>
+    <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+    <surgerySuccessChanceFactor>0.75</surgerySuccessChanceFactor>
+  </RecipeDef>
+
+  <RecipeDef ParentName="Recipe_Surgery">
+    <defName>Flow_InstallNeuroReactor</defName>
+    <label>установить нейро-реактор «Поток»</label>
+    <description>Установить ускоритель нейронных связей.</description>
+    <jobString>устанавливает нейро-реактор</jobString>
+    <workAmount>14000</workAmount>
+    <workSkill>Medicine</workSkill>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Flow_NeuroReactorItem</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentSpacer</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Flow_NeuroReactorItem</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Brain</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>Flow_NeuroReactor</addsHediff>
+    <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+    <surgerySuccessChanceFactor>0.65</surgerySuccessChanceFactor>
+  </RecipeDef>
+</Defs>

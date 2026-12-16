@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThoughtDef>
+    <defName>Flow_CombatEuphoria</defName>
+    <durationDays>0.333333</durationDays>
+    <stackLimit>2</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <stages>
+      <li>
+        <label>боевая эйфория</label>
+        <description>Боевой разгон нейро-реактора вызывает эйфорию.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>Flow_NeuroMigraine</defName>
+    <durationDays>0.125</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <stages>
+      <li>
+        <label>нейро-мигрень</label>
+        <description>Резкое падение нейростимуляции вызывает сильную головную боль.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

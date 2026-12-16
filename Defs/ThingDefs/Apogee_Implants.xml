@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>Apogee_EndoskeletonItem</defName>
+    <label>силовой эндоскелет «Апогей»</label>
+    <description>Имплант для позвоночника с гидравлическими приводами и защитой 6 мм RHA (12 МПа).</description>
+    <statBases>
+      <MarketValue>1800</MarketValue>
+      <WorkToMake>40000</WorkToMake>
+      <Mass>4</Mass>
+    </statBases>
+    <costList>
+      <Plasteel>40</Plasteel>
+      <ComponentSpacer>8</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+    </recipeMaker>
+    <techLevel>Spacer</techLevel>
+    <techHediffsTags>
+      <li>Advanced</li>
+    </techHediffsTags>
+  </ThingDef>
+
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>Tandem_IsotopePumpItem</defName>
+    <label>изотопный суб-насос «Тандем»</label>
+    <description>Сердечный имплант с резервным микронасосом и аварийным контуром.</description>
+    <statBases>
+      <MarketValue>2200</MarketValue>
+      <WorkToMake>40000</WorkToMake>
+      <Mass>1.5</Mass>
+    </statBases>
+    <costList>
+      <Plasteel>30</Plasteel>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+    </recipeMaker>
+    <techLevel>Spacer</techLevel>
+    <techHediffsTags>
+      <li>Advanced</li>
+    </techHediffsTags>
+  </ThingDef>
+
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>Flow_NeuroReactorItem</defName>
+    <label>нейро-реактор «Поток»</label>
+    <description>Мозговой имплант с ускорителем нейронных связей.</description>
+    <statBases>
+      <MarketValue>2000</MarketValue>
+      <WorkToMake>40000</WorkToMake>
+      <Mass>0.5</Mass>
+    </statBases>
+    <costList>
+      <Plasteel>20</Plasteel>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+    </recipeMaker>
+    <techLevel>Spacer</techLevel>
+    <techHediffsTags>
+      <li>Advanced</li>
+    </techHediffsTags>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AbilityDef>
+    <defName>Apogee_HydroDash</defName>
+    <label>гидро-рывок</label>
+    <description>Рывок на 6–8 клеток. При выборе пустой клетки перемещает пользователя; при выборе врага наносит усиленный удар.</description>
+    <cooldownTicks>0</cooldownTicks>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>8</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetItems>false</canTargetItems>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ApogeeImplants.CompProperties_HydroDash">
+        <minimumRange>6</minimumRange>
+        <maximumRange>8</maximumRange>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>Apogee_NeuroStim</defName>
+    <label>нейро-стимуляция</label>
+    <description>На 10 секунд повышает сознание, скорость движения, прицеливания и перезарядки. Повторные применения вызывают нейронную перегрузку.</description>
+    <cooldownTicks>0</cooldownTicks>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0</range>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetLocations>false</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ApogeeImplants.CompProperties_NeuroStim" />
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>Flow_ManualSurge</defName>
+    <label>боевой разгон</label>
+    <description>Запускает боевой разгон нейро-реактора на 20 игровых минут.</description>
+    <cooldownTicks>0</cooldownTicks>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0</range>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetLocations>false</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ApogeeImplants.CompProperties_ManualFlowSurge" />
+    </comps>
+  </AbilityDef>
+</Defs>

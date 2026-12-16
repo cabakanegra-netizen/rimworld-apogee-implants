@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ResearchProjectDef>
+    <defName>Apogee_HeavyBionics</defName>
+    <label>тяжелая бионика</label>
+    <description>Передовые импланты с интегрированной поддержкой Combat Extended.</description>
+    <baseCost>4500</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>Bionics</li>
+    </prerequisites>
+    <researchViewX>6</researchViewX>
+    <researchViewY>4</researchViewY>
+    <requiredAnalyzed>3</requiredAnalyzed>
+    <tags>
+      <li>General</li>
+    </tags>
+  </ResearchProjectDef>
+</Defs>
