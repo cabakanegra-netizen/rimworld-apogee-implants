@@ -30,7 +30,7 @@
       </li>
       <li Class="ApogeeImplants.HediffCompProperties_ApogeeCharges">
         <maxCharges>3</maxCharges>
-        <rechargeTicks>2400</rechargeTicks>
+        <rechargeTicks>1667</rechargeTicks>
       </li>
       <li Class="ApogeeImplants.HediffCompProperties_StimOverload" />
     </comps>
@@ -137,7 +137,7 @@
     <isBad>false</isBad>
     <comps>
       <li Class="Verse.HediffCompProperties_Disappears">
-        <disappearsAfterTicks>120</disappearsAfterTicks>
+        <disappearsAfterTicks>5000</disappearsAfterTicks>
       </li>
     </comps>
   </HediffDef>
@@ -248,7 +248,7 @@
     </stages>
     <comps>
       <li Class="Verse.HediffCompProperties_Disappears">
-        <disappearsAfterTicks>1200</disappearsAfterTicks>
+        <disappearsAfterTicks>833</disappearsAfterTicks>
       </li>
     </comps>
   </HediffDef>
@@ -269,6 +269,184 @@
     <comps>
       <li Class="Verse.HediffCompProperties_Disappears">
         <disappearsAfterTicks>7500</disappearsAfterTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>THR9_ThermochemicalSplitter</defName>
+    <label>термохимический расщепитель ТХР-9</label>
+    <description>Замена желудка высокоэффективным термохимическим реактором.</description>
+    <hediffClass>Hediff_AddedPart</hediffClass>
+    <isBad>false</isBad>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1</partEfficiency>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statFactors>
+          <HungerRateMultiplier>0.25</HungerRateMultiplier>
+          <FoodPoisonChance>0</FoodPoisonChance>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>IPU4_LauncherArm</defName>
+    <label>интегрированная пусковая установка ИПУ-4</label>
+    <description>Полноценная замена руки с встроенным 40-мм гранатометом и усиленным манипулятором.</description>
+    <hediffClass>Hediff_AddedPart</hediffClass>
+    <isBad>false</isBad>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.6</partEfficiency>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <WorkSpeedGlobal>0.15</WorkSpeedGlobal>
+          <ReloadSpeed>0.2</ReloadSpeed>
+          <AimingDelayFactor>-0.15</AimingDelayFactor>
+          <UnarmedDamage>22</UnarmedDamage>
+          <BodyPartSharpArmor>8</BodyPartSharpArmor>
+          <BodyPartBluntArmor>16</BodyPartBluntArmor>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="Verse.HediffCompProperties_GiveAbility">
+        <abilityDefs>
+          <li>IPU4_Salvo</li>
+        </abilityDefs>
+      </li>
+      <li Class="ApogeeImplants.HediffCompProperties_IPU4Charge" />
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>SHOP2_BastionLeg</defName>
+    <label>штурмовой опорный привод ШОП-2 «Бастион»</label>
+    <description>Усиленная гидро-пневматическая замена ноги с грунтозацепами.</description>
+    <hediffClass>Hediff_AddedPart</hediffClass>
+    <isBad>false</isBad>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.75</partEfficiency>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <CarryWeight>15</CarryWeight>
+          <MoveSpeed>0.35</MoveSpeed>
+          <MeleeDodgeChance>0.2</MeleeDodgeChance>
+          <HungerRateMultiplier>0.15</HungerRateMultiplier>
+          <CE_RangedWeapon_RecoilMultiplier>-0.35</CE_RangedWeapon_RecoilMultiplier>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>KSL3_CyberLungs</defName>
+    <label>кибер-синтетические легкие КСЛ-3</label>
+    <description>Синтетический дыхательный узел с угольно-свинцовыми фильтрами и изотопным обогревом.</description>
+    <hediffClass>Hediff_AddedPart</hediffClass>
+    <isBad>false</isBad>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.75</partEfficiency>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <RestFallRateFactor>0.05</RestFallRateFactor>
+          <ToxicResistance>0.5</ToxicResistance>
+          <ToxicEnvironmentResistance>0.5</ToxicEnvironmentResistance>
+          <ComfyTemperatureMin>-8</ComfyTemperatureMin>
+          <SmokeSensitivity>-1</SmokeSensitivity>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>ASP7_AnalogCoprocessor</defName>
+    <label>аналоговый сопроцессор АСП-7</label>
+    <description>Аппаратный индексатор опыта и нейронного сна для длительного дежурства.</description>
+    <hediffClass>Hediff_Implant</hediffClass>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <statOffsets>
+          <GlobalLearningFactor>0.3</GlobalLearningFactor>
+          <ResearchSpeed>0.15</ResearchSpeed>
+          <HackingSpeed>0.15</HackingSpeed>
+        </statOffsets>
+        <statFactors>
+          <RestFallRateFactor>0.7</RestFallRateFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>ZDT4_DecryptorTransceiver</defName>
+    <label>дешифратор-трансивер ЗДТ-4</label>
+    <description>Внешний височно-теменной РЭБ-модуль для дистанционного выжигания электроники.</description>
+    <hediffClass>Hediff_Implant</hediffClass>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <statOffsets>
+          <HackingSpeed>0.4</HackingSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="Verse.HediffCompProperties_GiveAbility">
+        <abilityDefs>
+          <li>ZDT4_Burnout</li>
+        </abilityDefs>
+      </li>
+      <li Class="ApogeeImplants.HediffCompProperties_ZDT4Charges" />
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>ZDT4_BurnoutActive</defName>
+    <label>выжигание ЗДТ-4</label>
+    <description>Периодический ЭМИ- и термический урон от направленного взлома.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <comps>
+      <li Class="ApogeeImplants.HediffCompProperties_ZDT4DoT" />
+      <li Class="Verse.HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600</disappearsAfterTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>ZDT4_TransceiverOverload</defName>
+    <label>перегрузка трансивера</label>
+    <description>Обратная наводка блокирует способности ЗДТ-4 и восстановление зарядов.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.05</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="Verse.HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500</disappearsAfterTicks>
       </li>
     </comps>
   </HediffDef>

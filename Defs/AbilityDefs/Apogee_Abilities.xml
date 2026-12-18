@@ -61,4 +61,45 @@
       <li Class="ApogeeImplants.CompProperties_ManualFlowSurge" />
     </comps>
   </AbilityDef>
+
+  <AbilityDef>
+    <defName>IPU4_Salvo</defName>
+    <label>залп ИПУ-4</label>
+    <description>Выстрел встроенным 40-мм гранатометом. Безопасная дальность 4 клетки, дальность до 32 клеток.</description>
+    <cooldownTicks>132</cooldownTicks>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>32</range>
+      <warmupTime>0.8</warmupTime>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>true</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ApogeeImplants.CompProperties_IPU4Salvo" />
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>ZDT4_Burnout</defName>
+    <label>направленный взлом / выжигание</label>
+    <description>Электромагнитное выжигание механоидов, турелей и электронных имплантов на дистанции до 45 клеток.</description>
+    <cooldownTicks>0</cooldownTicks>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>45</range>
+      <warmupTime>1.2</warmupTime>
+      <targetParams>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>true</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ApogeeImplants.CompProperties_ZDT4Burnout" />
+    </comps>
+  </AbilityDef>
 </Defs>

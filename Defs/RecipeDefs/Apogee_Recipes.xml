@@ -116,4 +116,94 @@
     <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
     <surgerySuccessChanceFactor>0.65</surgerySuccessChanceFactor>
   </RecipeDef>
+
+  <RecipeDef ParentName="Recipe_Surgery">
+    <defName>THR9_InstallSplitter</defName>
+    <label>установить расщепитель ТХР-9</label>
+    <jobString>заменяет желудок</jobString>
+    <workAmount>12000</workAmount>
+    <workSkill>Medicine</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>THR9_ThermochemicalSplitterItem</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>THR9_ThermochemicalSplitterItem</li></thingDefs></fixedIngredientFilter>
+    <appliedOnFixedBodyParts><li>Stomach</li></appliedOnFixedBodyParts>
+    <addsHediff>THR9_ThermochemicalSplitter</addsHediff>
+    <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+  </RecipeDef>
+
+  <RecipeDef ParentName="Recipe_Surgery">
+    <defName>IPU4_InstallLauncherArm</defName>
+    <label>установить пусковую руку ИПУ-4</label>
+    <jobString>заменяет руку</jobString>
+    <workAmount>16000</workAmount>
+    <workSkill>Medicine</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>IPU4_LauncherArmItem</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>IPU4_LauncherArmItem</li></thingDefs></fixedIngredientFilter>
+    <appliedOnFixedBodyParts><li>Arm</li></appliedOnFixedBodyParts>
+    <addsHediff>IPU4_LauncherArm</addsHediff>
+    <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+  </RecipeDef>
+
+  <RecipeDef ParentName="Recipe_Surgery">
+    <defName>SHOP2_InstallBastionLeg</defName>
+    <label>установить опорный привод ШОП-2</label>
+    <jobString>заменяет ногу</jobString>
+    <workAmount>16000</workAmount>
+    <workSkill>Medicine</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>SHOP2_BastionLegItem</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>SHOP2_BastionLegItem</li></thingDefs></fixedIngredientFilter>
+    <appliedOnFixedBodyParts><li>Leg</li></appliedOnFixedBodyParts>
+    <addsHediff>SHOP2_BastionLeg</addsHediff>
+    <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+  </RecipeDef>
+
+  <RecipeDef ParentName="Recipe_Surgery">
+    <defName>KSL3_InstallCyberLungs</defName>
+    <label>установить легкие КСЛ-3</label>
+    <jobString>заменяет легкое</jobString>
+    <workAmount>14000</workAmount>
+    <workSkill>Medicine</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>KSL3_CyberLungsItem</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>KSL3_CyberLungsItem</li></thingDefs></fixedIngredientFilter>
+    <appliedOnFixedBodyParts><li>Lung</li></appliedOnFixedBodyParts>
+    <addsHediff>KSL3_CyberLungs</addsHediff>
+    <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+  </RecipeDef>
+
+  <RecipeDef ParentName="Recipe_Surgery">
+    <defName>ASP7_InstallCoprocessor</defName>
+    <label>установить сопроцессор АСП-7</label>
+    <jobString>устанавливает мозговой имплант</jobString>
+    <workAmount>16000</workAmount>
+    <workSkill>Medicine</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>ASP7_AnalogCoprocessorItem</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>ASP7_AnalogCoprocessorItem</li></thingDefs></fixedIngredientFilter>
+    <appliedOnFixedBodyParts><li>Brain</li></appliedOnFixedBodyParts>
+    <addsHediff>ASP7_AnalogCoprocessor</addsHediff>
+    <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+  </RecipeDef>
+
+  <RecipeDef ParentName="Recipe_Surgery">
+    <defName>ZDT4_InstallTransceiver</defName>
+    <label>установить трансивер ЗДТ-4</label>
+    <jobString>устанавливает височно-теменный модуль</jobString>
+    <workAmount>16000</workAmount>
+    <workSkill>Medicine</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>ZDT4_DecryptorTransceiverItem</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>ZDT4_DecryptorTransceiverItem</li></thingDefs></fixedIngredientFilter>
+    <appliedOnFixedBodyParts><li>Skull</li></appliedOnFixedBodyParts>
+    <addsHediff>ZDT4_DecryptorTransceiver</addsHediff>
+    <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+  </RecipeDef>
 </Defs>

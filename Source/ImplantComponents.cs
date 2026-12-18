@@ -9,7 +9,7 @@ namespace ApogeeImplants
     public sealed class HediffCompProperties_ApogeeCharges : HediffCompProperties
     {
         public int maxCharges = 3;
-        public int rechargeTicks = 2400;
+        public int rechargeTicks = 1667;
 
         public HediffCompProperties_ApogeeCharges() => compClass = typeof(HediffComp_ApogeeCharges);
     }
@@ -126,7 +126,7 @@ namespace ApogeeImplants
             if (now < readyAtTick || IsHeadOrBrainDestroyed())
                 return false;
 
-            readyAtTick = now + 60000;
+            readyAtTick = now + 24 * 2500;
             recoveryPending = true;
             HealInjuries();
             parent.pawn.health.AddHediff(HediffDefOf.Tandem_Adrenaline);
@@ -136,7 +136,7 @@ namespace ApogeeImplants
 
         public override void CompPostTick(ref float severityAdjustment)
         {
-            if (recoveryPending && Find.TickManager.TicksGame >= readyAtTick - 55000)
+            if (recoveryPending && Find.TickManager.TicksGame >= readyAtTick - 22 * 2500)
             {
                 recoveryPending = false;
                 parent.pawn.health.AddHediff(HediffDefOf.Tandem_CircuitEmergency);
@@ -290,6 +290,290 @@ namespace ApogeeImplants
         }
     }
 
+    public sealed class HediffCompProperties_IPU4Charge : HediffCompProperties
+    {
+        public HediffCompProperties_IPU4Charge() => compClass = typeof(HediffComp_IPU4Charge);
+    }
+
+    public sealed class HediffComp_IPU4Charge : HediffComp
+    {
+        private bool ready = true;
+        private int reloadAtTick;
+
+        public bool Ready => ready;
+
+        public bool TryConsumeOrReload()
+        {
+            if (ready)
+                return HasAmmo();
+            return false;
+        }
+
+        public override void CompPostTick(ref float severityAdjustment)
+        {
+            if (!ready && Find.TickManager.TicksGame >= reloadAtTick)
+            {
+                ready = TryLoadAmmo();
+            }
+        }
+
+        public override void CompExposeData()
+        {
+            Scribe_Values.Look(ref ready, "ready", true);
+            Scribe_Values.Look(ref reloadAtTick, "reloadAtTick", 0);
+        }
+
+        private bool TryLoadAmmo()
+        {
+            if (!HasAmmo())
+                return false;
+            ready = true;
+            return true;
+        }
+
+        private bool HasAmmo()
+        {
+            return parent.pawn.inventory?.innerContainer
+                .Any(t => t.def.defName.Contains("40x46mmGrenade")) == true;
+        }
+
+        public void Consume()
+        {
+            ready = false;
+            reloadAtTick = Find.TickManager.TicksGame + 132;
+        }
+
+        public void ReloadFromInventory()
+        {
+            ready = TryLoadAmmo();
+            if (ready)
+                reloadAtTick = 0;
+        }
+    }
+
+    public sealed class CompProperties_IPU4Salvo : CompProperties_AbilityEffect
+    {
+        public CompProperties_IPU4Salvo() => compClass = typeof(CompAbilityEffect_IPU4Salvo);
+    }
+
+    public sealed class CompAbilityEffect_IPU4Salvo : CompAbilityEffect
+    {
+        public override bool Valid(LocalTargetInfo target, bool showMessages = true)
+        {
+            Pawn pawn = parent.pawn;
+            Hediff implant = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.IPU4_LauncherArm);
+            HediffComp_IPU4Charge charge = implant?.TryGetComp<HediffComp_IPU4Charge>();
+            float distance = pawn.Position.DistanceTo(target.Cell);
+            return distance >= 4f && distance <= 32f && charge != null
+                && charge.Ready && charge.TryConsumeOrReload()
+                && base.Valid(target, showMessages);
+        }
+
+        public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
+        {
+            Pawn pawn = parent.pawn;
+            Hediff implant = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.IPU4_LauncherArm);
+            HediffComp_IPU4Charge charge = implant?.TryGetComp<HediffComp_IPU4Charge>();
+            if (charge == null || !charge.TryConsumeOrReload())
+                return;
+
+            charge.Consume();
+            DamageDef damageDef = DamageDefOf.Bomb;
+            float armorPenetration = 18f;
+            Thing ammo = pawn.inventory?.innerContainer
+                .FirstOrDefault(t => t.def.defName.Contains("40x46mmGrenade"));
+            if (ammo != null)
+                ammo.SplitOff(1).Destroy();
+
+            if (ammo != null && ammo.def.defName.Contains("EMP"))
+                damageDef = DamageDefOf.EMP;
+            else if (ammo != null && ammo.def.defName.Contains("Smoke"))
+                damageDef = DamageDefOf.Burn;
+
+            GenExplosion.DoExplosion(
+                target.Cell,
+                pawn.Map,
+                2.9f,
+                damageDef,
+                pawn,
+                45,
+                armorPenetration,
+                null);
+        }
+    }
+
+    public sealed class HediffCompProperties_ZDT4Charges : HediffCompProperties
+    {
+        public HediffCompProperties_ZDT4Charges() => compClass = typeof(HediffComp_ZDT4Charges);
+    }
+
+    public sealed class HediffComp_ZDT4Charges : HediffComp
+    {
+        private int charges = 3;
+        private int nextChargeTick;
+        private bool overloaded;
+        private int overloadUntilTick;
+
+        public bool CanUse => !overloaded && charges > 0
+            && Find.TickManager.TicksGame >= overloadUntilTick;
+
+        public override void CompPostTick(ref float severityAdjustment)
+        {
+            if (overloaded && Find.TickManager.TicksGame >= overloadUntilTick)
+            {
+                overloaded = false;
+                Hediff overload = parent.pawn.health.hediffSet
+                    .GetFirstHediffOfDef(HediffDefOf.ZDT4_TransceiverOverload);
+                if (overload != null)
+                    parent.pawn.health.RemoveHediff(overload);
+            }
+
+            if (!overloaded && charges < 3 && nextChargeTick != 0
+                && Find.TickManager.TicksGame >= nextChargeTick)
+            {
+                charges++;
+                nextChargeTick = charges < 3 ? Find.TickManager.TicksGame + 833 : 0;
+            }
+        }
+
+        public bool Consume()
+        {
+            if (!CanUse)
+                return false;
+            charges--;
+            if (charges < 3 && nextChargeTick == 0)
+                nextChargeTick = Find.TickManager.TicksGame + 833;
+            return true;
+        }
+
+        public override void Notify_PawnPostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
+        {
+            if (dinfo.Def != DamageDefOf.EMP)
+                return;
+            charges = 0;
+            nextChargeTick = 0;
+            overloaded = true;
+            overloadUntilTick = Find.TickManager.TicksGame + 2500;
+            parent.pawn.health.AddHediff(HediffDefOf.ZDT4_TransceiverOverload);
+        }
+
+        public override void CompExposeData()
+        {
+            Scribe_Values.Look(ref charges, "charges", 3);
+            Scribe_Values.Look(ref nextChargeTick, "nextChargeTick", 0);
+            Scribe_Values.Look(ref overloaded, "overloaded", false);
+            Scribe_Values.Look(ref overloadUntilTick, "overloadUntilTick", 0);
+        }
+    }
+
+    public sealed class CompProperties_ZDT4Burnout : CompProperties_AbilityEffect
+    {
+        public CompProperties_ZDT4Burnout() => compClass = typeof(CompAbilityEffect_ZDT4Burnout);
+    }
+
+    public sealed class CompAbilityEffect_ZDT4Burnout : CompAbilityEffect
+    {
+        public override bool Valid(LocalTargetInfo target, bool showMessages = true)
+        {
+            Pawn pawn = parent.pawn;
+            Hediff implant = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.ZDT4_DecryptorTransceiver);
+            HediffComp_ZDT4Charges charges = implant?.TryGetComp<HediffComp_ZDT4Charges>();
+            if (charges == null || !charges.CanUse)
+                return false;
+
+            if (target.Pawn != null)
+            {
+                bool mech = target.Pawn.RaceProps.IsMechanoid;
+                bool implanted = target.Pawn.health.hediffSet.hediffs.Any(h =>
+                    h is Hediff_Implant || h is Hediff_AddedPart);
+                if (!mech && !implanted)
+                    return false;
+            }
+            else if (target.Thing != null)
+            {
+                if (!(target.Thing is Building_TurretGun))
+                    return false;
+            }
+
+            float distance = pawn.Position.DistanceTo(target.Cell);
+            return distance <= 45f && base.Valid(target, showMessages);
+        }
+
+        public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
+        {
+            Pawn pawn = parent.pawn;
+            Hediff implant = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.ZDT4_DecryptorTransceiver);
+            HediffComp_ZDT4Charges charges = implant?.TryGetComp<HediffComp_ZDT4Charges>();
+            if (charges == null || !charges.Consume())
+                return;
+
+            Thing thing = target.Thing;
+            if (thing is Pawn victim)
+            {
+                victim.stances.stunner.StunFor(600, pawn, addBattleLog: false, showMote: true);
+                Hediff dot = HediffMaker.MakeHediff(HediffDefOf.ZDT4_BurnoutActive, victim);
+                victim.health.AddHediff(dot);
+                HediffComp_ZDT4DoT dotComp = dot.TryGetComp<HediffComp_ZDT4DoT>();
+                dotComp?.SetDamage(victim.RaceProps.IsMechanoid ? 15f : 7.5f);
+            }
+            else if (thing != null)
+            {
+                float perTick = 22.5f;
+                thing.TakeDamage(new DamageInfo(DamageDefOf.Burn, perTick * 10f, 100f,
+                    instigator: pawn));
+            }
+        }
+    }
+
+    public sealed class HediffCompProperties_ZDT4DoT : HediffCompProperties
+    {
+        public HediffCompProperties_ZDT4DoT() => compClass = typeof(HediffComp_ZDT4DoT);
+    }
+
+    public sealed class HediffComp_ZDT4DoT : HediffComp
+    {
+        private float damage = 7.5f;
+        private Thing buildingTarget;
+        private int elapsedTicks;
+
+        public void SetDamage(float value) => damage = value;
+
+        public void SetBuildingTarget(Thing target, float value)
+        {
+            buildingTarget = target;
+            damage = value;
+        }
+
+        public override void CompPostTick(ref float severityAdjustment)
+        {
+            elapsedTicks++;
+            if (elapsedTicks % 60 != 0)
+                return;
+
+            if (buildingTarget != null)
+            {
+                buildingTarget.TakeDamage(new DamageInfo(DamageDefOf.Burn, damage, 100f,
+                    instigator: parent?.pawn));
+                return;
+            }
+
+            Pawn victim = parent?.pawn;
+            if (victim == null)
+                return;
+            victim.TakeDamage(new DamageInfo(DamageDefOf.EMP, damage * 0.5f, 100f,
+                instigator: null));
+            victim.TakeDamage(new DamageInfo(DamageDefOf.Burn, damage * 0.5f, 100f,
+                instigator: null));
+        }
+
+        public override void CompExposeData()
+        {
+            Scribe_Values.Look(ref damage, "damage", 7.5f);
+            Scribe_References.Look(ref buildingTarget, "buildingTarget");
+            Scribe_Values.Look(ref elapsedTicks, "elapsedTicks", 0);
+        }
+    }
+
     [StaticConstructorOnStartup]
     internal static class ApogeeHarmony
     {
@@ -370,6 +654,14 @@ namespace ApogeeImplants
         public static HediffDef Flow_NeuroReactor;
         public static HediffDef Flow_Surge;
         public static HediffDef Flow_NeuroExhaustion;
+        public static HediffDef THR9_ThermochemicalSplitter;
+        public static HediffDef IPU4_LauncherArm;
+        public static HediffDef SHOP2_BastionLeg;
+        public static HediffDef KSL3_CyberLungs;
+        public static HediffDef ASP7_AnalogCoprocessor;
+        public static HediffDef ZDT4_DecryptorTransceiver;
+        public static HediffDef ZDT4_BurnoutActive;
+        public static HediffDef ZDT4_TransceiverOverload;
 
         static HediffDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(HediffDefOf));
     }

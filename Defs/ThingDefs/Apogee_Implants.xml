@@ -65,4 +65,112 @@
       <li>Advanced</li>
     </techHediffsTags>
   </ThingDef>
+
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>THR9_ThermochemicalSplitterItem</defName>
+    <label>термохимический расщепитель ТХР-9</label>
+    <description>Замена желудка, снижающая расход пищи на 75% и нейтрализующая пищевые отравления.</description>
+    <statBases>
+      <MarketValue>2600</MarketValue>
+      <WorkToMake>42000</WorkToMake>
+      <Mass>2</Mass>
+    </statBases>
+    <costList>
+      <Plasteel>25</Plasteel>
+      <ComponentSpacer>8</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>IPU4_LauncherArmItem</defName>
+    <label>интегрированная пусковая установка ИПУ-4</label>
+    <description>Тяжелый кибер-протез руки со встроенным 40-мм гранатометом.</description>
+    <statBases>
+      <MarketValue>4200</MarketValue>
+      <WorkToMake>55000</WorkToMake>
+      <Mass>12</Mass>
+    </statBases>
+    <costList>
+      <Plasteel>55</Plasteel>
+      <ComponentSpacer>12</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>SHOP2_BastionLegItem</defName>
+    <label>штурмовой опорный привод ШОП-2 «Бастион»</label>
+    <description>Полноценная замена ноги с 65 HP, усиленной стабилизацией и гидроприводами.</description>
+    <statBases>
+      <MarketValue>3900</MarketValue>
+      <WorkToMake>52000</WorkToMake>
+      <Mass>14</Mass>
+    </statBases>
+    <costList>
+      <Plasteel>50</Plasteel>
+      <ComponentSpacer>10</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>KSL3_CyberLungsItem</defName>
+    <label>кибер-синтетические легкие КСЛ-3</label>
+    <description>Синтетические легкие с защитой от газов и аэрозолей.</description>
+    <statBases>
+      <MarketValue>3200</MarketValue>
+      <WorkToMake>46000</WorkToMake>
+      <Mass>3</Mass>
+    </statBases>
+    <costList>
+      <Plasteel>35</Plasteel>
+      <ComponentSpacer>8</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>ASP7_AnalogCoprocessorItem</defName>
+    <label>аналоговый сопроцессор АСП-7</label>
+    <description>Нейронный сопроцессор снижения расхода сна и ускоренного обучения.</description>
+    <statBases>
+      <MarketValue>3000</MarketValue>
+      <WorkToMake>48000</WorkToMake>
+      <Mass>1</Mass>
+    </statBases>
+    <costList>
+      <Plasteel>20</Plasteel>
+      <ComponentSpacer>10</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>ZDT4_DecryptorTransceiverItem</defName>
+    <label>дешифратор-трансивер ЗДТ-4</label>
+    <description>Внешний РЭБ-модуль с направленным ЭМИ-выжиганием.</description>
+    <statBases>
+      <MarketValue>3600</MarketValue>
+      <WorkToMake>50000</WorkToMake>
+      <Mass>2.5</Mass>
+    </statBases>
+    <costList>
+      <Plasteel>30</Plasteel>
+      <ComponentSpacer>12</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
 </Defs>
