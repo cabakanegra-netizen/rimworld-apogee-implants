@@ -24,8 +24,8 @@
 
   <ThingDef ParentName="BodyPartBionicBase">
     <defName>Tandem_IsotopePumpItem</defName>
-    <label>изотопный суб-насос «Тандем»</label>
-    <description>Сердечный имплант с резервным микронасосом и аварийным контуром.</description>
+    <label>изотопный суб-насос «Тандем» / РГН-2 «Дублер»</label>
+    <description>Сердечный имплант РГН-2 «Дублер» с резервным микронасосом и аварийным контуром; ранее назывался «Тандем».</description>
     <statBases>
       <MarketValue>2200</MarketValue>
       <WorkToMake>40000</WorkToMake>

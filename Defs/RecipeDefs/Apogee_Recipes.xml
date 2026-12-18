@@ -41,7 +41,7 @@
 
   <RecipeDef ParentName="Recipe_Surgery">
     <defName>Tandem_InstallPump</defName>
-    <label>установить суб-насос «Тандем»</label>
+    <label>установить суб-насос «Тандем» / РГН-2 «Дублер»</label>
     <description>Заменить сердце изотопным суб-насосом.</description>
     <jobString>устанавливает суб-насос</jobString>
     <workAmount>14000</workAmount>

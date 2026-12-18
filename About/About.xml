@@ -6,7 +6,7 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Three advanced implants for RimWorld 1.7 with Combat Extended support.</description>
+  <description>Advanced cybernetic implants for RimWorld 1.7 with Combat Extended support.</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
