@@ -1,33 +1,54 @@
 param(
-    [string]$ManagedDir
+    [string]$GameDir,
+    [string]$HarmonyPath
 )
 
 $ErrorActionPreference = "Stop"
 $modRoot = Split-Path -Parent $PSScriptRoot
 
-if (-not $ManagedDir) {
+if (-not $GameDir) {
     $candidates = @()
     if (${env:ProgramFiles(x86)}) {
-        $candidates += Join-Path ${env:ProgramFiles(x86)} "Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed"
+        $candidates += Join-Path ${env:ProgramFiles(x86)} "Steam\steamapps\common\RimWorld"
     }
     if ($env:ProgramFiles) {
-        $candidates += Join-Path $env:ProgramFiles "Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed"
+        $candidates += Join-Path $env:ProgramFiles "Steam\steamapps\common\RimWorld"
     }
 
-    $ManagedDir = $candidates | Where-Object { Test-Path (Join-Path $_ "Assembly-CSharp.dll") } | Select-Object -First 1
+    $GameDir = $candidates | Where-Object {
+        (Test-Path (Join-Path $_ "Assembly-CSharp.dll")) -and
+        (Test-Path (Join-Path $_ "Waylith.dll")) -and
+        (Test-Path (Join-Path $_ "UnityStubs.dll"))
+    } | Select-Object -First 1
 }
 
-if (-not $ManagedDir -or -not (Test-Path (Join-Path $ManagedDir "Assembly-CSharp.dll"))) {
-    throw "RimWorld Managed directory not found. Pass -ManagedDir pointing to RimWorldWin64_Data\Managed."
+if (-not $GameDir) {
+    throw "RimWorld installation directory not found. Pass -GameDir pointing to the game root."
 }
 
-$harmonyDll = Join-Path $ManagedDir "0Harmony.dll"
-if (-not (Test-Path $harmonyDll)) {
-    throw "0Harmony.dll not found in '$ManagedDir'. Set -ManagedDir to the Managed directory containing RimWorld and Harmony assemblies."
+$requiredAssemblies = @("Assembly-CSharp.dll", "Waylith.dll", "UnityStubs.dll")
+foreach ($assembly in $requiredAssemblies) {
+    if (-not (Test-Path (Join-Path $GameDir $assembly))) {
+        throw "$assembly not found in '$GameDir'."
+    }
+}
+
+if (-not $HarmonyPath) {
+    $harmonyCandidates = @(
+        (Join-Path $GameDir "0Harmony.dll"),
+        (Join-Path $GameDir "Mods\Harmony\Current\Assemblies\0Harmony.dll"),
+        (Join-Path $GameDir "Mods\Harmony\Assemblies\0Harmony.dll")
+    )
+    $HarmonyPath = $harmonyCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+}
+
+if (-not $HarmonyPath -or -not (Test-Path $HarmonyPath)) {
+    throw "0Harmony.dll not found. Pass -HarmonyPath pointing to the DLL from the installed Harmony mod."
 }
 
 dotnet build (Join-Path $modRoot "Source\ApogeeImplants.csproj") `
-    "-p:GameManagedDir=$ManagedDir" `
+    "-p:GameDir=$GameDir" `
+    "-p:HarmonyPath=$HarmonyPath" `
     "-p:RestoreIgnoreFailedSources=true"
 
 if ($LASTEXITCODE -ne 0) {

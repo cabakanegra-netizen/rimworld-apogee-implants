@@ -152,8 +152,10 @@ namespace ApogeeImplants
 
         private bool IsHeadOrBrainDestroyed()
         {
-            return parent.pawn.health.hediffSet.PartIsMissing(BodyPartDefOf.Head)
-                || parent.pawn.health.hediffSet.PartIsMissing(BodyPartDefOf.Brain);
+            Pawn pawn = parent.pawn;
+            return pawn.RaceProps.body.AllParts.Any(part =>
+                (part.def == BodyPartDefOf.Head || part.def.defName == "Brain")
+                && pawn.health.hediffSet.PartIsMissing(part));
         }
 
         private void HealInjuries()
@@ -209,7 +211,7 @@ namespace ApogeeImplants
 
     public sealed class CompAbilityEffect_HydroDash : CompAbilityEffect
     {
-        private CompProperties_HydroDash Props => (CompProperties_HydroDash)props;
+        private new CompProperties_HydroDash Props => (CompProperties_HydroDash)props;
 
         public override bool Valid(LocalTargetInfo target, bool showMessages = true)
         {
@@ -661,7 +663,7 @@ namespace ApogeeImplants
     {
         static ApogeeHarmony()
         {
-            new Harmony("cabakanegra.netizen.apogeeimplants").PatchAll();
+            new Harmony("cabakanegra.netizen.apogeeimplants").PatchAll(typeof(ApogeeHarmony).Assembly);
         }
     }
 

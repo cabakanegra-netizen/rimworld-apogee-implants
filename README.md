@@ -13,24 +13,24 @@ RimWorld 1.7 implant mod with Combat Extended support. Requires Harmony and Comb
 
 Research unlocks and localized text are intentionally minimal. Install the mod after Harmony and Combat Extended.
 
-## Important: build the C# assembly before playing
+## C# assembly
 
-The repository ZIP contains the source code, not `Assemblies/ApogeeImplants.dll`. Custom implant abilities and components will not load until you build that DLL against the game libraries from your own RimWorld installation. Do not copy game DLLs into this repository or upload them.
+The repository includes `Assemblies/ApogeeImplants.dll` for RimWorld 1.7. To rebuild it, use the game libraries from your RimWorld installation. Do not copy game DLLs into this repository or upload them.
 
-On Windows, run `scripts/build.ps1` from the extracted mod folder. To specify a non-default game installation:
+On Windows, run `scripts/build.ps1` from the extracted mod folder. The script looks for the standard Steam installation and Harmony mod location. To specify non-default locations:
 
 ```powershell
-.\scripts\build.ps1 -ManagedDir "D:\SteamLibrary\steamapps\common\RimWorld\RimWorldWin64_Data\Managed"
+.\scripts\build.ps1 -GameDir "D:\SteamLibrary\steamapps\common\RimWorld" -HarmonyPath "D:\RimWorldMods\Harmony\Current\Assemblies\0Harmony.dll"
 ```
 
-The build script places the result in `Assemblies/ApogeeImplants.dll`. Keep that file in the mod folder you install into `Mods`.
+The game root must contain `Assembly-CSharp.dll`, `Waylith.dll`, and `UnityStubs.dll`; Harmony is loaded from its own mod folder. The build script places the result in `Assemblies/ApogeeImplants.dll`.
 
 ## Building
 
-Build `Source/ApogeeImplants.csproj` with the RimWorld 1.7 `Managed` directory set as `GameManagedDir`, for example:
+Build `Source/ApogeeImplants.csproj` with the RimWorld 1.7 game root set as `GameDir` and the Harmony DLL path set as `HarmonyPath`, for example:
 
 ```sh
-dotnet build Source/ApogeeImplants.csproj -p:GameManagedDir="/path/to/RimWorldLinux_Data/Managed"
+dotnet build Source/ApogeeImplants.csproj -p:GameDir="/path/to/Steam/steamapps/common/RimWorld" -p:HarmonyPath="/path/to/Harmony/Assemblies/0Harmony.dll"
 ```
 
 The compiled assembly is copied to `Assemblies/`.

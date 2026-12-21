@@ -1,3 +1,4 @@
 Source/bin/
 Source/obj/
 Assemblies/*.dll
+!Assemblies/ApogeeImplants.dll
