@@ -37,7 +37,9 @@ if (-not $HarmonyPath) {
     $harmonyCandidates = @(
         (Join-Path $GameDir "0Harmony.dll"),
         (Join-Path $GameDir "Mods\Harmony\Current\Assemblies\0Harmony.dll"),
-        (Join-Path $GameDir "Mods\Harmony\Assemblies\0Harmony.dll")
+        (Join-Path $GameDir "Mods\Harmony\Assemblies\0Harmony.dll"),
+        (Join-Path $GameDir "..\..\workshop\content\294100\2009463077\Current\Assemblies\0Harmony.dll"),
+        (Join-Path $GameDir "..\..\workshop\content\294100\2009463077\Assemblies\0Harmony.dll")
     )
     $HarmonyPath = $harmonyCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
 }

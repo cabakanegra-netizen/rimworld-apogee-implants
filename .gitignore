@@ -2,3 +2,6 @@ Source/bin/
 Source/obj/
 Assemblies/*.dll
 !Assemblies/ApogeeImplants.dll
+Assemblies/*.deps.json
+Assemblies/*.pdb
+Assemblies/net*/
