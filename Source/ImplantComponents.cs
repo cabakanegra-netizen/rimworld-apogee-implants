@@ -271,7 +271,10 @@ namespace ApogeeImplants
     {
         public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
         {
-            Pawn pawn = parent.pawn;
+            Pawn pawn = parent?.pawn ?? target.Pawn;
+            if (pawn == null || pawn.health == null)
+                return;
+
             Hediff implant = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Apogee_Endoskeleton);
             implant?.TryGetComp<HediffComp_StimOverload>()?.RecordUse();
             Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Apogee_NeuroStimActive);
@@ -335,8 +338,19 @@ namespace ApogeeImplants
     {
         public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
         {
-            Hediff implant = parent.pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Flow_NeuroReactor);
-            implant?.TryGetComp<HediffComp_FlowSurge>()?.Activate();
+            Pawn pawn = parent?.pawn ?? target.Pawn;
+            if (pawn == null || pawn.health == null)
+                return;
+
+            Hediff implant = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Flow_NeuroReactor);
+            HediffComp_FlowSurge surge = implant?.TryGetComp<HediffComp_FlowSurge>();
+            if (surge == null)
+            {
+                Log.Error($"Cannot activate {parent?.def?.defName}: the caster has no Flow neuro-reactor component.");
+                return;
+            }
+
+            surge.Activate();
         }
     }
 
