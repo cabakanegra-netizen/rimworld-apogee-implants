@@ -16,6 +16,12 @@
           <CarryWeight>60</CarryWeight>
           <CarryBulk>35</CarryBulk>
         </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>0.2</offset>
+          </li>
+        </capMods>
         <statFactors>
           <IncomingDamageFactor>0.75</IncomingDamageFactor>
         </statFactors>
@@ -47,22 +53,22 @@
       <li>
         <minSeverity>0</minSeverity>
         <statOffsets>
-          <MoveSpeed>0.6</MoveSpeed>
-          <AimingDelayFactor>-0.5</AimingDelayFactor>
-          <ReloadSpeed>0.5</ReloadSpeed>
-          <Suppressability>-1</Suppressability>
+          <MoveSpeed>0.69</MoveSpeed>
+          <AimingDelayFactor>-0.575</AimingDelayFactor>
+          <ReloadSpeed>0.575</ReloadSpeed>
+          <Suppressability>-1.15</Suppressability>
         </statOffsets>
         <capMods>
           <li>
             <capacity>Consciousness</capacity>
-            <offset>0.5</offset>
+            <offset>0.575</offset>
           </li>
         </capMods>
       </li>
     </stages>
     <comps>
       <li Class="Verse.HediffCompProperties_Disappears">
-        <disappearsAfterTicks>600</disappearsAfterTicks>
+        <disappearsAfterTicks>900</disappearsAfterTicks>
       </li>
     </comps>
   </HediffDef>

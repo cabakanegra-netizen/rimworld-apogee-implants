@@ -378,27 +378,19 @@ namespace ApogeeImplants
                 return;
 
             charge.Consume();
-            DamageDef damageDef = DamageDefOf.Bomb;
-            float armorPenetration = 18f;
+            ThingDef projectileDef = ThingDefOf.IPU4_Projectile_Bomb;
             Thing ammo = pawn.inventory?.innerContainer
                 .FirstOrDefault(t => t.def.defName.Contains("40x46mmGrenade"));
             if (ammo != null)
                 ammo.SplitOff(1).Destroy();
 
             if (ammo != null && ammo.def.defName.Contains("EMP"))
-                damageDef = DamageDefOf.EMP;
+                projectileDef = ThingDefOf.IPU4_Projectile_EMP;
             else if (ammo != null && ammo.def.defName.Contains("Smoke"))
-                damageDef = DamageDefOf.Burn;
+                projectileDef = ThingDefOf.IPU4_Projectile_Burn;
 
-            GenExplosion.DoExplosion(
-                target.Cell,
-                pawn.Map,
-                2.9f,
-                damageDef,
-                pawn,
-                45,
-                armorPenetration,
-                null);
+            Projectile projectile = (Projectile)GenSpawn.Spawn(projectileDef, pawn.Position, pawn.Map);
+            projectile.Launch(pawn, pawn.DrawPos, target, target, ProjectileHitFlags.IntendedTarget);
         }
     }
 
@@ -511,6 +503,8 @@ namespace ApogeeImplants
             if (thing is Pawn victim)
             {
                 victim.stances.stunner.StunFor(600, pawn, addBattleLog: false, showMote: true);
+                FleckMaker.ThrowLightningGlow(victim.DrawPos, victim.Map, 1.2f);
+                FleckMaker.ThrowMicroSparks(victim.DrawPos, victim.Map);
                 Hediff dot = HediffMaker.MakeHediff(HediffDefOf.ZDT4_BurnoutActive, victim);
                 victim.health.AddHediff(dot);
                 HediffComp_ZDT4DoT dotComp = dot.TryGetComp<HediffComp_ZDT4DoT>();
@@ -519,6 +513,8 @@ namespace ApogeeImplants
             else if (thing != null)
             {
                 float perTick = 22.5f;
+                FleckMaker.ThrowLightningGlow(thing.DrawPos, thing.Map, 1.2f);
+                FleckMaker.ThrowMicroSparks(thing.DrawPos, thing.Map);
                 thing.TakeDamage(new DamageInfo(DamageDefOf.Burn, perTick * 10f, 100f,
                     instigator: pawn));
             }
@@ -552,6 +548,8 @@ namespace ApogeeImplants
 
             if (buildingTarget != null)
             {
+                FleckMaker.ThrowLightningGlow(buildingTarget.DrawPos, buildingTarget.Map, 1.2f);
+                FleckMaker.ThrowMicroSparks(buildingTarget.DrawPos, buildingTarget.Map);
                 buildingTarget.TakeDamage(new DamageInfo(DamageDefOf.Burn, damage, 100f,
                     instigator: parent?.pawn));
                 return;
@@ -560,6 +558,8 @@ namespace ApogeeImplants
             Pawn victim = parent?.pawn;
             if (victim == null)
                 return;
+            FleckMaker.ThrowLightningGlow(victim.DrawPos, victim.Map, 1.2f);
+            FleckMaker.ThrowMicroSparks(victim.DrawPos, victim.Map);
             victim.TakeDamage(new DamageInfo(DamageDefOf.EMP, damage * 0.5f, 100f,
                 instigator: null));
             victim.TakeDamage(new DamageInfo(DamageDefOf.Burn, damage * 0.5f, 100f,
@@ -664,6 +664,16 @@ namespace ApogeeImplants
         public static HediffDef ZDT4_TransceiverOverload;
 
         static HediffDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(HediffDefOf));
+    }
+
+    [DefOf]
+    internal static class ThingDefOf
+    {
+        public static ThingDef IPU4_Projectile_Bomb;
+        public static ThingDef IPU4_Projectile_EMP;
+        public static ThingDef IPU4_Projectile_Burn;
+
+        static ThingDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(ThingDefOf));
     }
 
     [DefOf]

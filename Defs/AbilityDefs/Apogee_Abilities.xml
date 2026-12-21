@@ -27,7 +27,7 @@
   <AbilityDef>
     <defName>Apogee_NeuroStim</defName>
     <label>нейро-стимуляция</label>
-    <description>На 10 секунд повышает сознание, скорость движения, прицеливания и перезарядки. Повторные применения вызывают нейронную перегрузку.</description>
+    <description>На 15 секунд повышает сознание, скорость движения, прицеливания и перезарядки на 15%. Повторные применения вызывают нейронную перегрузку.</description>
     <cooldownTicks>0</cooldownTicks>
     <verbProperties>
       <verbClass>Verb_CastAbility</verbClass>
@@ -65,7 +65,7 @@
   <AbilityDef>
     <defName>IPU4_Salvo</defName>
     <label>залп ИПУ-4</label>
-    <description>Выстрел встроенным 40-мм гранатометом. Безопасная дальность 4 клетки, дальность до 32 клеток.</description>
+    <description>Выстрел встроенным 40-мм гранатометом. Урон взрывом 56. Безопасная дальность 4 клетки, дальность до 32 клеток.</description>
     <cooldownTicks>132</cooldownTicks>
     <verbProperties>
       <verbClass>Verb_CastAbility</verbClass>

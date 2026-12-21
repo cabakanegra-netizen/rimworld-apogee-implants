@@ -102,6 +102,42 @@
     </recipeMaker>
   </ThingDef>
 
+  <ThingDef ParentName="BaseBullet">
+    <defName>IPU4_Projectile_Bomb</defName>
+    <thingClass>Projectile_Explosive</thingClass>
+    <label>40-мм граната ИПУ-4</label>
+    <projectile Class="ProjectileProperties_Explosive">
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>56</damageAmountBase>
+      <armorPenetrationBase>18</armorPenetrationBase>
+      <explosionRadius>2.9</explosionRadius>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>IPU4_Projectile_EMP</defName>
+    <thingClass>Projectile_Explosive</thingClass>
+    <label>40-мм ЭМИ-граната ИПУ-4</label>
+    <projectile Class="ProjectileProperties_Explosive">
+      <damageDef>EMP</damageDef>
+      <damageAmountBase>56</damageAmountBase>
+      <armorPenetrationBase>18</armorPenetrationBase>
+      <explosionRadius>2.9</explosionRadius>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>IPU4_Projectile_Burn</defName>
+    <thingClass>Projectile_Explosive</thingClass>
+    <label>40-мм зажигательная граната ИПУ-4</label>
+    <projectile Class="ProjectileProperties_Explosive">
+      <damageDef>Burn</damageDef>
+      <damageAmountBase>56</damageAmountBase>
+      <armorPenetrationBase>18</armorPenetrationBase>
+      <explosionRadius>2.9</explosionRadius>
+    </projectile>
+  </ThingDef>
+
   <ThingDef ParentName="BodyPartBionicBase">
     <defName>SHOP2_BastionLegItem</defName>
     <label>штурмовой опорный привод ШОП-2 «Бастион»</label>
