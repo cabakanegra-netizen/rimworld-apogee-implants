@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_NeuroCast0</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/ApogeeNeuroCast0</texPath>
@@ -13,7 +13,7 @@
     <solidTime>0.01</solidTime>
     <fadeOutTime>0.12</fadeOutTime>
   </FleckDef>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_NeuroCast1</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/ApogeeNeuroCast1</texPath>
@@ -26,7 +26,7 @@
     <solidTime>0.01</solidTime>
     <fadeOutTime>0.12</fadeOutTime>
   </FleckDef>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_NeuroCast2</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/ApogeeNeuroCast2</texPath>
@@ -39,7 +39,7 @@
     <solidTime>0.01</solidTime>
     <fadeOutTime>0.12</fadeOutTime>
   </FleckDef>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_NeuroCast3</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/ApogeeNeuroCast3</texPath>
@@ -52,7 +52,7 @@
     <solidTime>0.01</solidTime>
     <fadeOutTime>0.12</fadeOutTime>
   </FleckDef>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_NeuroCast4</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/ApogeeNeuroCast4</texPath>
@@ -65,7 +65,7 @@
     <solidTime>0.01</solidTime>
     <fadeOutTime>0.12</fadeOutTime>
   </FleckDef>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_NeuroLoop0</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/NeuroLoop0</texPath>
@@ -78,7 +78,7 @@
     <solidTime>0.03</solidTime>
     <fadeOutTime>0.14</fadeOutTime>
   </FleckDef>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_NeuroLoop1</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/NeuroLoop1</texPath>
@@ -91,7 +91,7 @@
     <solidTime>0.03</solidTime>
     <fadeOutTime>0.14</fadeOutTime>
   </FleckDef>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_NeuroLoop2</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/NeuroLoop2</texPath>
@@ -104,7 +104,7 @@
     <solidTime>0.03</solidTime>
     <fadeOutTime>0.14</fadeOutTime>
   </FleckDef>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_NeuroLoop3</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/NeuroLoop3</texPath>
@@ -117,7 +117,7 @@
     <solidTime>0.03</solidTime>
     <fadeOutTime>0.14</fadeOutTime>
   </FleckDef>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_NeuroLoop4</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/NeuroLoop4</texPath>
@@ -130,7 +130,7 @@
     <solidTime>0.03</solidTime>
     <fadeOutTime>0.14</fadeOutTime>
   </FleckDef>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_ZDT4Hit0</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/ZDT4Hit0</texPath>
@@ -143,7 +143,7 @@
     <solidTime>0.01</solidTime>
     <fadeOutTime>0.13</fadeOutTime>
   </FleckDef>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_ZDT4Hit1</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/ZDT4Hit1</texPath>
@@ -156,7 +156,7 @@
     <solidTime>0.01</solidTime>
     <fadeOutTime>0.13</fadeOutTime>
   </FleckDef>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_ZDT4Hit2</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/ZDT4Hit2</texPath>
@@ -169,7 +169,7 @@
     <solidTime>0.01</solidTime>
     <fadeOutTime>0.13</fadeOutTime>
   </FleckDef>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_ZDT4Hit3</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/ZDT4Hit3</texPath>
@@ -182,7 +182,7 @@
     <solidTime>0.01</solidTime>
     <fadeOutTime>0.13</fadeOutTime>
   </FleckDef>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_ZDT4Hit4</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/ZDT4Hit4</texPath>
@@ -195,7 +195,7 @@
     <solidTime>0.01</solidTime>
     <fadeOutTime>0.13</fadeOutTime>
   </FleckDef>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_HydroDash0</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/ApogeeHydroDash0</texPath>
@@ -208,7 +208,7 @@
     <solidTime>0.07</solidTime>
     <fadeOutTime>0.16</fadeOutTime>
   </FleckDef>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_HydroDash1</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/ApogeeHydroDash1</texPath>
@@ -221,7 +221,7 @@
     <solidTime>0.07</solidTime>
     <fadeOutTime>0.16</fadeOutTime>
   </FleckDef>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_HydroDash2</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/ApogeeHydroDash2</texPath>
@@ -234,7 +234,7 @@
     <solidTime>0.07</solidTime>
     <fadeOutTime>0.16</fadeOutTime>
   </FleckDef>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_HydroDash3</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/ApogeeHydroDash3</texPath>
@@ -247,7 +247,7 @@
     <solidTime>0.07</solidTime>
     <fadeOutTime>0.16</fadeOutTime>
   </FleckDef>
-  <FleckDef ParentName="FleckBase_Thrown">
+  <FleckDef ParentName="FleckBase">
     <defName>Apogee_HydroDash4</defName>
     <graphicData>
       <texPath>Things/Mote/Apogee/ApogeeHydroDash4</texPath>

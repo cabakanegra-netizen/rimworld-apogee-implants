@@ -102,36 +102,52 @@
     </recipeMaker>
   </ThingDef>
 
+  <ThingDef ParentName="BodyPartBionicBase">
+    <defName>Apogee_MantisHandItem</defName>
+    <label>рука богоманта</label>
+    <description>Кибернетическая конечность с приводом повышенной мощности и встроенным режущим клинком.</description>
+    <statBases>
+      <MarketValue>4800</MarketValue>
+      <WorkToMake>58000</WorkToMake>
+      <Mass>6</Mass>
+    </statBases>
+    <costList>
+      <Plasteel>60</Plasteel>
+      <ComponentSpacer>14</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+    </recipeMaker>
+    <techLevel>Spacer</techLevel>
+    <techHediffsTags>
+      <li>Advanced</li>
+    </techHediffsTags>
+  </ThingDef>
+
+  <ThingDef ParentName="BasePawnFlyer">
+    <defName>Apogee_HydroDashFlyer</defName>
+    <thingClass>ApogeeImplants.PawnFlyer_HydroDash</thingClass>
+    <label>гидравлический рывок</label>
+    <tickerType>Normal</tickerType>
+    <alwaysHaulable>false</alwaysHaulable>
+    <pawnFlyer>
+      <flightSpeed>40</flightSpeed>
+      <flightDurationMin>0.2</flightDurationMin>
+      <heightFactor>0.25</heightFactor>
+    </pawnFlyer>
+  </ThingDef>
+
   <ThingDef ParentName="BaseBullet">
     <defName>IPU4_Projectile_Bomb</defName>
     <thingClass>Projectile_Explosive</thingClass>
-    <label>40-мм граната ИПУ-4</label>
+    <label>40-мм ракета ИПУ-4</label>
+    <graphicData>
+      <texPath>Things/Projectile/Apogee40mm</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.6, 0.22)</drawSize>
+    </graphicData>
     <projectile Class="ProjectileProperties_Explosive">
       <damageDef>Bomb</damageDef>
-      <damageAmountBase>56</damageAmountBase>
-      <armorPenetrationBase>18</armorPenetrationBase>
-      <explosionRadius>2.9</explosionRadius>
-    </projectile>
-  </ThingDef>
-
-  <ThingDef ParentName="BaseBullet">
-    <defName>IPU4_Projectile_EMP</defName>
-    <thingClass>Projectile_Explosive</thingClass>
-    <label>40-мм ЭМИ-граната ИПУ-4</label>
-    <projectile Class="ProjectileProperties_Explosive">
-      <damageDef>EMP</damageDef>
-      <damageAmountBase>56</damageAmountBase>
-      <armorPenetrationBase>18</armorPenetrationBase>
-      <explosionRadius>2.9</explosionRadius>
-    </projectile>
-  </ThingDef>
-
-  <ThingDef ParentName="BaseBullet">
-    <defName>IPU4_Projectile_Burn</defName>
-    <thingClass>Projectile_Explosive</thingClass>
-    <label>40-мм зажигательная граната ИПУ-4</label>
-    <projectile Class="ProjectileProperties_Explosive">
-      <damageDef>Burn</damageDef>
       <damageAmountBase>56</damageAmountBase>
       <armorPenetrationBase>18</armorPenetrationBase>
       <explosionRadius>2.9</explosionRadius>

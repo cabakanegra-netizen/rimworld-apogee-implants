@@ -148,6 +148,21 @@
   </RecipeDef>
 
   <RecipeDef ParentName="Recipe_Surgery">
+    <defName>Apogee_InstallMantisHand</defName>
+    <label>установить руку богоманта</label>
+    <jobString>заменяет кисть</jobString>
+    <workAmount>18000</workAmount>
+    <workSkill>Medicine</workSkill>
+    <ingredients>
+      <li><filter><thingDefs><li>Apogee_MantisHandItem</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Apogee_MantisHandItem</li></thingDefs></fixedIngredientFilter>
+    <appliedOnFixedBodyParts><li>Hand</li></appliedOnFixedBodyParts>
+    <addsHediff>Apogee_MantisHand</addsHediff>
+    <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+  </RecipeDef>
+
+  <RecipeDef ParentName="Recipe_Surgery">
     <defName>SHOP2_InstallBastionLeg</defName>
     <label>установить опорный привод ШОП-2</label>
     <jobString>заменяет ногу</jobString>

@@ -346,6 +346,30 @@
   </HediffDef>
 
   <HediffDef>
+    <defName>Apogee_MantisHand</defName>
+    <label>рука богоманта</label>
+    <description>Искусственная рука с полной прочностью конечности, эффективностью 200%, силовым клинком и усиленным парированием.</description>
+    <hediffClass>Hediff_AddedPart</hediffClass>
+    <isBad>false</isBad>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>2.0</partEfficiency>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MeleeParryChance>0.25</MeleeParryChance>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="Verse.HediffCompProperties_GiveAbility">
+        <abilityDef>Apogee_MantisStrike</abilityDef>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
     <defName>SHOP2_BastionLeg</defName>
     <label>штурмовой опорный привод ШОП-2 «Бастион»</label>
     <description>Усиленная гидро-пневматическая замена ноги с грунтозацепами.</description>

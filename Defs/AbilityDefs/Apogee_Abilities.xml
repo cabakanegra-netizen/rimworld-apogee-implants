@@ -72,7 +72,7 @@
   <AbilityDef>
     <defName>IPU4_Salvo</defName>
     <label>залп ИПУ-4</label>
-    <description>Выстрел встроенным 40-мм гранатометом. Урон взрывом 56. Безопасная дальность 4 клетки, дальность до 32 клеток.</description>
+    <description>Выстрел встроенной 40-мм ракетой. Она автоматически перезаряжается за 2,2 секунды; боеприпасы из инвентаря не расходуются.</description>
     <iconPath>UI/Abilities/IPU4_Salvo</iconPath>
     <cooldownTicksRange>132</cooldownTicksRange>
     <charges>1</charges>
@@ -89,6 +89,27 @@
     </verbProperties>
     <comps>
       <li Class="ApogeeImplants.CompProperties_IPU4Salvo" />
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>Apogee_MantisStrike</defName>
+    <label>удар руки богоманта</label>
+    <description>Удар по соседней цели: 32 ед. режущего урона и 8 ед. термического урона, пробитие брони 28 мм RHA. Перезарядка 1,15 секунды.</description>
+    <cooldownTicksRange>69</cooldownTicksRange>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>1.9</range>
+      <warmupTime>0</warmupTime>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetItems>false</canTargetItems>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ApogeeImplants.CompProperties_MantisStrike" />
     </comps>
   </AbilityDef>
 
