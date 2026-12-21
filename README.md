@@ -9,6 +9,7 @@ RimWorld 1.7 implant mod with Combat Extended support. Requires Harmony and Comb
 - **Нейро-реактор «Поток»** — brain implant; adds consciousness and global work speed. Combat kills trigger a 20-minute combat surge; expiry causes neuro-exhaustion.
 - **ТХР-9**, **ИПУ-4**, **ШОП-2 «Бастион»**, **КСЛ-3** и **АСП-7** — дополнительные органы и протезы для питания, гранатометной поддержки, стабилизации и нейронной производительности.
 - **ЗДТ-4** — височно-теменной РЭБ-модуль с ЭМИ-выжиганием механоидов, турелей и электронных имплантов.
+- **Визуальные эффекты** — анимированные импульсы нейростимуляции, выжигания ЗДТ-4 и след гидро-рывка.
 
 Research unlocks and localized text are intentionally minimal. Install the mod after Harmony and Combat Extended.
 

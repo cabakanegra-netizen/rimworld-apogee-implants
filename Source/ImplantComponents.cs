@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace ApogeeImplants
@@ -245,9 +246,11 @@ namespace ApogeeImplants
             if (charges == null || !charges.ConsumeCharge())
                 return;
 
+            IntVec3 origin = pawn.Position;
             pawn.pather.StopDead();
             pawn.Position = landing;
             pawn.Notify_Teleported();
+            ImplantVisualEffects.PlayHydroDashTrail(origin, landing, pawn.Map);
             if (target.Pawn != null)
             {
                 StatDef unarmedDamage = DefDatabase<StatDef>.GetNamedSilentFail("UnarmedDamage");
@@ -272,7 +275,52 @@ namespace ApogeeImplants
             Hediff existing = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Apogee_NeuroStimActive);
             if (existing != null)
                 pawn.health.RemoveHediff(existing);
+            Hediff existingBurst = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Apogee_NeuroStimBurst);
+            if (existingBurst != null)
+                pawn.health.RemoveHediff(existingBurst);
             pawn.health.AddHediff(HediffDefOf.Apogee_NeuroStimActive);
+            pawn.health.AddHediff(HediffDefOf.Apogee_NeuroStimBurst);
+        }
+    }
+
+    public sealed class HediffCompProperties_NeuroStimVisual : HediffCompProperties
+    {
+        public HediffCompProperties_NeuroStimVisual() => compClass = typeof(HediffComp_NeuroStimVisual);
+    }
+
+    public sealed class HediffComp_NeuroStimVisual : HediffComp
+    {
+        private int frame;
+
+        public override void CompPostTick(ref float severityAdjustment)
+        {
+            Pawn pawn = parent.pawn;
+            if (!pawn.IsHashIntervalTick(4))
+                return;
+
+            ImplantVisualEffects.PlayFrame(pawn, "Apogee_NeuroLoop", frame, 1.45f);
+            frame = (frame + 1) % 5;
+        }
+    }
+
+    public sealed class HediffCompProperties_NeuroStimBurst : HediffCompProperties
+    {
+        public HediffCompProperties_NeuroStimBurst() => compClass = typeof(HediffComp_NeuroStimBurst);
+    }
+
+    public sealed class HediffComp_NeuroStimBurst : HediffComp
+    {
+        private int frame;
+        private int elapsedTicks;
+
+        public override void CompPostTick(ref float severityAdjustment)
+        {
+            elapsedTicks++;
+            if (frame >= 5 || elapsedTicks % 3 != 0)
+                return;
+
+            ImplantVisualEffects.PlayFrame(parent.pawn, "Apogee_NeuroCast", frame, 1.6f);
+            frame++;
         }
     }
 
@@ -503,8 +551,6 @@ namespace ApogeeImplants
             if (thing is Pawn victim)
             {
                 victim.stances.stunner.StunFor(600, pawn, addBattleLog: false, showMote: true);
-                FleckMaker.ThrowLightningGlow(victim.DrawPos, victim.Map, 1.2f);
-                FleckMaker.ThrowMicroSparks(victim.DrawPos, victim.Map);
                 Hediff dot = HediffMaker.MakeHediff(HediffDefOf.ZDT4_BurnoutActive, victim);
                 victim.health.AddHediff(dot);
                 HediffComp_ZDT4DoT dotComp = dot.TryGetComp<HediffComp_ZDT4DoT>();
@@ -531,6 +577,7 @@ namespace ApogeeImplants
         private float damage = 7.5f;
         private Thing buildingTarget;
         private int elapsedTicks;
+        private int animationFrame;
 
         public void SetDamage(float value) => damage = value;
 
@@ -543,9 +590,15 @@ namespace ApogeeImplants
         public override void CompPostTick(ref float severityAdjustment)
         {
             elapsedTicks++;
+            Pawn victim = parent?.pawn;
+            if (victim != null && animationFrame < 5 && elapsedTicks % 3 == 0)
+            {
+                ImplantVisualEffects.PlayFrame(victim, "Apogee_ZDT4Hit", animationFrame, 1.5f);
+                animationFrame++;
+            }
+
             if (elapsedTicks % 60 != 0)
                 return;
-
             if (buildingTarget != null)
             {
                 FleckMaker.ThrowLightningGlow(buildingTarget.DrawPos, buildingTarget.Map, 1.2f);
@@ -554,11 +607,8 @@ namespace ApogeeImplants
                     instigator: parent?.pawn));
                 return;
             }
-
-            Pawn victim = parent?.pawn;
             if (victim == null)
                 return;
-            FleckMaker.ThrowLightningGlow(victim.DrawPos, victim.Map, 1.2f);
             FleckMaker.ThrowMicroSparks(victim.DrawPos, victim.Map);
             victim.TakeDamage(new DamageInfo(DamageDefOf.EMP, damage * 0.5f, 100f,
                 instigator: null));
@@ -571,6 +621,38 @@ namespace ApogeeImplants
             Scribe_Values.Look(ref damage, "damage", 7.5f);
             Scribe_References.Look(ref buildingTarget, "buildingTarget");
             Scribe_Values.Look(ref elapsedTicks, "elapsedTicks", 0);
+            Scribe_Values.Look(ref animationFrame, "animationFrame", 0);
+        }
+    }
+
+    internal static class ImplantVisualEffects
+    {
+        public static void PlayFrame(Pawn pawn, string animation, int frame, float scale)
+        {
+            if (pawn.Map == null)
+                return;
+
+            FleckDef fleck = DefDatabase<FleckDef>.GetNamed(animation + frame);
+            FleckMaker.Static(pawn.DrawPos, pawn.Map, fleck, scale);
+        }
+
+        public static void PlayHydroDashTrail(IntVec3 origin, IntVec3 destination, Map map)
+        {
+            if (map == null)
+                return;
+
+            Vector3 start = origin.ToVector3Shifted();
+            Vector3 end = destination.ToVector3Shifted();
+            float angle = (float)(Math.Atan2(end.x - start.x, end.z - start.z) * 180.0 / Math.PI);
+            for (int frame = 0; frame < 5; frame++)
+            {
+                float fraction = (frame + 0.5f) / 5f;
+                Vector3 position = start + (end - start) * fraction;
+                FleckDef fleck = DefDatabase<FleckDef>.GetNamed("Apogee_HydroDash" + frame);
+                FleckCreationData data = FleckMaker.GetDataStatic(position, map, fleck, 1f);
+                data.rotation = angle;
+                map.flecks.CreateFleck(data);
+            }
         }
     }
 
@@ -645,6 +727,7 @@ namespace ApogeeImplants
     {
         public static HediffDef Apogee_Endoskeleton;
         public static HediffDef Apogee_NeuroStimActive;
+        public static HediffDef Apogee_NeuroStimBurst;
         public static HediffDef Apogee_OverloadTierOne;
         public static HediffDef Apogee_OverloadTierTwo;
         public static HediffDef Tandem_IsotopePump;

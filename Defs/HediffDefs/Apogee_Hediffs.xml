@@ -67,8 +67,22 @@
       </li>
     </stages>
     <comps>
+      <li Class="ApogeeImplants.HediffCompProperties_NeuroStimVisual" />
       <li Class="Verse.HediffCompProperties_Disappears">
         <disappearsAfterTicks>900</disappearsAfterTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>Apogee_NeuroStimBurst</defName>
+    <label>импульс нейростимуляции</label>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="ApogeeImplants.HediffCompProperties_NeuroStimBurst" />
+      <li Class="Verse.HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30</disappearsAfterTicks>
       </li>
     </comps>
   </HediffDef>
