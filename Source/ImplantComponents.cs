@@ -311,7 +311,7 @@ namespace ApogeeImplants
             if (!pawn.IsHashIntervalTick(4))
                 return;
 
-            ImplantVisualEffects.PlayFrame(pawn, "Apogee_NeuroLoop", frame, 1.45f);
+            ImplantVisualEffects.PlayHeadFrame(pawn, "Apogee_NeuroLoop", frame, 0.6f);
             frame = (frame + 1) % 5;
         }
     }
@@ -332,7 +332,7 @@ namespace ApogeeImplants
             if (frame >= 5 || elapsedTicks % 3 != 0)
                 return;
 
-            ImplantVisualEffects.PlayFrame(parent.pawn, "Apogee_NeuroCast", frame, 1.6f);
+            ImplantVisualEffects.PlayHeadFrame(parent.pawn, "Apogee_NeuroCast", frame, 0.7f);
             frame++;
         }
     }
@@ -406,6 +406,9 @@ namespace ApogeeImplants
         public override bool Valid(LocalTargetInfo target, bool showMessages = true)
         {
             Pawn pawn = parent.pawn;
+            if (pawn?.Map == null || !target.Cell.InBounds(pawn.Map))
+                return false;
+
             Hediff implant = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.IPU4_LauncherArm);
             HediffComp_IPU4Charge charge = implant?.TryGetComp<HediffComp_IPU4Charge>();
             float distance = pawn.Position.DistanceTo(target.Cell);
@@ -417,15 +420,30 @@ namespace ApogeeImplants
         public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
         {
             Pawn pawn = parent.pawn;
+            if (pawn?.Map == null || !target.Cell.InBounds(pawn.Map))
+                return;
+
             Hediff implant = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.IPU4_LauncherArm);
             HediffComp_IPU4Charge charge = implant?.TryGetComp<HediffComp_IPU4Charge>();
             if (charge == null || !charge.Ready)
                 return;
 
-            charge.Consume();
+            ThingDef projectileDef = DefDatabase<ThingDef>.GetNamedSilentFail("IPU4_Projectile_Bomb");
+            if (projectileDef == null)
+            {
+                Log.Error("IPU4_Salvo cannot fire: projectile definition IPU4_Projectile_Bomb is missing.");
+                return;
+            }
 
-            Projectile projectile = (Projectile)GenSpawn.Spawn(
-                ThingDefOf.IPU4_Projectile_Bomb, pawn.Position, pawn.Map);
+            Projectile projectile = GenSpawn.Spawn(projectileDef, pawn.Position, pawn.Map) as Projectile;
+            if (projectile == null)
+            {
+                Log.Error("IPU4_Salvo failed to spawn its projectile.");
+                return;
+            }
+
+            charge.Consume();
+            FleckMaker.ThrowMicroSparks(pawn.DrawPos, pawn.Map);
             projectile.Launch(pawn, pawn.DrawPos, target, target, ProjectileHitFlags.IntendedTarget);
         }
     }
@@ -513,7 +531,8 @@ namespace ApogeeImplants
             {
                 bool mech = target.Pawn.RaceProps.IsMechanoid;
                 bool implanted = target.Pawn.health.hediffSet.hediffs.Any(h =>
-                    h is Hediff_Implant || h is Hediff_AddedPart);
+                    h.def.countsAsAddedPartOrImplant || h is Hediff_Implant || h is Hediff_AddedPart);
+                implanted |= target.Pawn.health.hediffSet.HasHediff(HediffDefOf.Apogee_Endoskeleton);
                 if (!mech && !implanted)
                     return false;
             }
@@ -579,12 +598,13 @@ namespace ApogeeImplants
         {
             elapsedTicks++;
             Pawn victim = parent?.pawn;
-            if (victim != null && animationFrame < 5 && elapsedTicks % 3 == 0)
+            if (victim != null && elapsedTicks % 5 == 0)
             {
-                ImplantVisualEffects.PlayFrame(victim, "Apogee_ZDT4Hit", animationFrame, 1.5f);
+                ImplantVisualEffects.PlayAttachedFrame(
+                    victim, "Apogee_ZDT4Hit", animationFrame, 1.2f, new Vector3(0f, 0.35f, 0f));
                 FleckMaker.ThrowLightningGlow(victim.DrawPos, victim.Map, 1f);
                 FleckMaker.ThrowMicroSparks(victim.DrawPos, victim.Map);
-                animationFrame++;
+                animationFrame = (animationFrame + 1) % 5;
             }
 
             if (elapsedTicks % 60 != 0)
@@ -617,6 +637,15 @@ namespace ApogeeImplants
 
     internal static class ImplantVisualEffects
     {
+        public static void PlayAttachedFrame(Pawn pawn, string animation, int frame, float scale, Vector3 offset)
+        {
+            if (pawn.Map == null)
+                return;
+
+            FleckDef fleck = DefDatabase<FleckDef>.GetNamed(animation + frame);
+            FleckMaker.AttachedOverlay(pawn, fleck, offset, scale, 0f);
+        }
+
         public static void PlayFrame(Pawn pawn, string animation, int frame, float scale)
         {
             if (pawn.Map == null)
@@ -626,6 +655,11 @@ namespace ApogeeImplants
             FleckMaker.Static(pawn.DrawPos, pawn.Map, fleck, scale);
         }
 
+        public static void PlayHeadFrame(Pawn pawn, string animation, int frame, float scale)
+        {
+            PlayAttachedFrame(pawn, animation, frame, scale, new Vector3(0f, 0.65f, 0.15f));
+        }
+
         public static void PlayHydroDashTrail(IntVec3 origin, IntVec3 destination, Map map)
         {
             if (map == null)
@@ -633,7 +667,7 @@ namespace ApogeeImplants
 
             Vector3 start = origin.ToVector3Shifted();
             Vector3 end = destination.ToVector3Shifted();
-            float angle = (float)(Math.Atan2(end.x - start.x, end.z - start.z) * 180.0 / Math.PI);
+            float angle = (float)(Math.Atan2(end.z - start.z, end.x - start.x) * 180.0 / Math.PI);
             for (int frame = 0; frame < 5; frame++)
             {
                 float fraction = (frame + 0.5f) / 5f;
@@ -697,28 +731,37 @@ namespace ApogeeImplants
         }
     }
 
-    [HarmonyPatch(typeof(Verb_MeleeAttackDamage), "ApplyMeleeDamageToTarget")]
-    internal static class MantisHandMeleePatch
+    [HarmonyPatch]
+    internal static class MantisHandParryPatch
     {
-        private static void Postfix(
-            Verb_MeleeAttackDamage __instance,
-            LocalTargetInfo target,
-            DamageWorker.DamageResult __result)
+        private static readonly System.Reflection.FieldInfo StatField =
+            AccessTools.Field(typeof(StatWorker), "stat");
+
+        private static System.Reflection.MethodBase TargetMethod()
         {
-            Pawn attacker = __instance.CasterPawn;
-            Pawn victim = target.Pawn;
-            if (__result.totalDamageDealt <= 0f || attacker?.health == null
-                || victim?.health == null
-                || !attacker.health.hediffSet.HasHediff(HediffDefOf.Apogee_MantisHand))
+            StatDef parryStat = DefDatabase<StatDef>.GetNamedSilentFail("MeleeParryChance");
+            System.Reflection.MethodBase workerMethod = parryStat?.Worker?.GetType().GetMethod(
+                "GetValueUnfinalized",
+                AccessTools.all,
+                null,
+                new[] { typeof(StatRequest), typeof(bool) },
+                null);
+            return workerMethod ?? AccessTools.Method(
+                typeof(StatWorker), "GetValueUnfinalized", new[] { typeof(StatRequest), typeof(bool) });
+        }
+
+        private static void Postfix(
+            StatWorker __instance,
+            StatRequest req,
+            ref float __result)
+        {
+            StatDef stat = StatField?.GetValue(__instance) as StatDef;
+            Pawn pawn = req.Pawn;
+            if (stat?.defName != "MeleeParryChance" || pawn?.health == null
+                || !pawn.health.hediffSet.HasHediff(HediffDefOf.Apogee_MantisHand))
                 return;
 
-            victim.TakeDamage(new DamageInfo(DamageDefOf.Cut, 32f, 28f, -1f, attacker));
-            victim.TakeDamage(new DamageInfo(DamageDefOf.Burn, 8f, 28f, -1f, attacker));
-            if (victim.Spawned)
-            {
-                FleckMaker.ThrowLightningGlow(victim.DrawPos, victim.Map, 1.15f);
-                FleckMaker.ThrowMicroSparks(victim.DrawPos, victim.Map);
-            }
+            __result += 0.25f;
         }
     }
 
@@ -764,14 +807,6 @@ namespace ApogeeImplants
         public static HediffDef ZDT4_TransceiverOverload;
 
         static HediffDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(HediffDefOf));
-    }
-
-    [DefOf]
-    internal static class ThingDefOf
-    {
-        public static ThingDef IPU4_Projectile_Bomb;
-
-        static ThingDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(ThingDefOf));
     }
 
     [DefOf]

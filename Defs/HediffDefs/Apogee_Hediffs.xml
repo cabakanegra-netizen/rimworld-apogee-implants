@@ -1,21 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <HediffDef>
+  <HediffDef Name="Apogee_ColoredHediffBase" Abstract="True">
+    <defaultLabelColor>(0.6, 0, 0.298039)</defaultLabelColor>
+  </HediffDef>
+
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>Apogee_Endoskeleton</defName>
     <label>силовой эндоскелет «Апогей»</label>
     <description>Усиленный эндоскелет, закрепленный на позвоночнике. Встроенные гидравлические приводы увеличивают грузоподъемность, но повышают потребность в пище.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
-    <defaultLabelColor>(0.62, 0.72, 0.82)</defaultLabelColor>
     <stages>
       <li>
         <statOffsets>
-          <MoveSpeed>0.33</MoveSpeed>
+          <MoveSpeed>0.08</MoveSpeed>
           <HungerRateMultiplier>0.2</HungerRateMultiplier>
           <BodyPartSharpArmor>6</BodyPartSharpArmor>
           <CarryWeight>60</CarryWeight>
           <CarryBulk>35</CarryBulk>
-          <WorkSpeedGlobal>0.25</WorkSpeedGlobal>
         </statOffsets>
         <capMods>
           <li>
@@ -24,6 +26,8 @@
           </li>
         </capMods>
         <statFactors>
+          <MoveSpeed>1.25</MoveSpeed>
+          <WorkSpeedGlobal>1.25</WorkSpeedGlobal>
           <IncomingDamageFactor>0.75</IncomingDamageFactor>
         </statFactors>
       </li>
@@ -43,7 +47,7 @@
     </comps>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>Apogee_NeuroStimActive</defName>
     <label>нейро-стимуляция</label>
     <description>Временный нейрохимический разгон.</description>
@@ -75,7 +79,7 @@
     </comps>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>Apogee_NeuroStimBurst</defName>
     <label>импульс нейростимуляции</label>
     <hediffClass>HediffWithComps</hediffClass>
@@ -88,7 +92,7 @@
     </comps>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>Apogee_OverloadTierOne</defName>
     <label>нейронная перегрузка I</label>
     <description>Нейростимуляция вызвала перегрузку: сознание снижено, возможен срыв.</description>
@@ -106,7 +110,7 @@
     </stages>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>Apogee_OverloadTierTwo</defName>
     <label>нейронная перегрузка II</label>
     <description>Тяжелая нейронная перегрузка вызывает слабость и разрыв капилляров.</description>
@@ -124,7 +128,7 @@
     </stages>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>Tandem_IsotopePump</defName>
     <label>изотопный суб-насос «Тандем» / РГН-2 «Дублер»</label>
     <description>РГН-2 «Дублер», ранее «Тандем»: сердечный насос с резервным микронасосом. Поддерживает кровообращение под нагрузкой и автоматически пережимает поврежденные сосуды. Рабочее давление: 12 МПа.</description>
@@ -150,7 +154,7 @@
     </comps>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>Tandem_BleedClamp</defName>
     <label>аварийный гемостаз</label>
     <description>Автоматические клапаны временно снижают скорость кровотечения.</description>
@@ -163,7 +167,7 @@
     </comps>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>Tandem_Adrenaline</defName>
     <label>аварийный впрыск</label>
     <description>Экстренный впрыск реагентов временно поддерживает сознание и подавляет боль.</description>
@@ -189,7 +193,7 @@
     </comps>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>Tandem_CircuitEmergency</defName>
     <label>аварийный режим контура</label>
     <description>После аварийного впрыска насос стабилизирует давление. Побочные эффекты: слабость и снижение сознания.</description>
@@ -216,7 +220,7 @@
     </comps>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>Flow_NeuroReactor</defName>
     <label>нейро-реактор «Поток»</label>
     <description>Ускоряет нейронные связи и глобальную работу. Убийства в бою запускают кратковременный боевой разгон.</description>
@@ -243,7 +247,7 @@
     </comps>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>Flow_Surge</defName>
     <label>боевой разгон</label>
     <description>Боевой нейронный разгон повышает скорость реакции и мастерство обращения с оружием.</description>
@@ -274,7 +278,7 @@
     </comps>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>Flow_NeuroExhaustion</defName>
     <label>нейро-истощение</label>
     <description>Резкое падение стимуляции вызывает сильную мигрень и замедляет работу.</description>
@@ -294,7 +298,7 @@
     </comps>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>THR9_ThermochemicalSplitter</defName>
     <label>термохимический расщепитель ТХР-9</label>
     <description>Замена желудка высокоэффективным термохимическим реактором.</description>
@@ -314,7 +318,7 @@
     </stages>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>IPU4_LauncherArm</defName>
     <label>интегрированная пусковая установка ИПУ-4</label>
     <description>Полноценная замена руки с встроенным 40-мм гранатометом и усиленным манипулятором.</description>
@@ -330,7 +334,6 @@
           <WorkSpeedGlobal>0.15</WorkSpeedGlobal>
           <ReloadSpeed>0.2</ReloadSpeed>
           <AimingDelayFactor>-0.15</AimingDelayFactor>
-          <UnarmedDamage>22</UnarmedDamage>
           <BodyPartSharpArmor>8</BodyPartSharpArmor>
           <BodyPartBluntArmor>16</BodyPartBluntArmor>
         </statOffsets>
@@ -342,13 +345,26 @@
           <li>IPU4_Salvo</li>
         </abilityDefs>
       </li>
+      <li Class="Verse.HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>удар пусковой руки</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>22</power>
+            <armorPenetration>16</armorPenetration>
+            <cooldownTime>1.15</cooldownTime>
+          </li>
+        </tools>
+      </li>
       <li Class="ApogeeImplants.HediffCompProperties_IPU4Charge" />
     </comps>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>Apogee_MantisHand</defName>
-    <label>рука богоманта</label>
+    <label>рука богомола</label>
     <description>Искусственная рука с эффективностью 200%, +25% к парированию и усиленным режущим ударом в ближнем бою.</description>
     <hediffClass>Hediff_AddedPart</hediffClass>
     <isBad>false</isBad>
@@ -356,16 +372,32 @@
       <solid>true</solid>
       <partEfficiency>2.0</partEfficiency>
     </addedPartProps>
-    <stages>
-      <li>
-        <statOffsets>
-          <MeleeParryChance>0.25</MeleeParryChance>
-        </statOffsets>
+    <comps>
+      <li Class="Verse.HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>удар рукой богомола</label>
+            <capacities>
+              <li>Cut</li>
+            </capacities>
+            <power>32</power>
+            <armorPenetration>28</armorPenetration>
+            <cooldownTime>1.15</cooldownTime>
+            <extraMeleeDamages>
+              <li>
+                <def>Burn</def>
+                <amount>8</amount>
+                <armorPenetration>28</armorPenetration>
+                <chance>1</chance>
+              </li>
+            </extraMeleeDamages>
+          </li>
+        </tools>
       </li>
-    </stages>
+    </comps>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>SHOP2_BastionLeg</defName>
     <label>штурмовой опорный привод ШОП-2 «Бастион»</label>
     <description>Усиленная гидро-пневматическая замена ноги с грунтозацепами.</description>
@@ -388,7 +420,7 @@
     </stages>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>KSL3_CyberLungs</defName>
     <label>кибер-синтетические легкие КСЛ-3</label>
     <description>Синтетический дыхательный узел с угольно-свинцовыми фильтрами и изотопным обогревом.</description>
@@ -411,7 +443,7 @@
     </stages>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>ASP7_AnalogCoprocessor</defName>
     <label>аналоговый сопроцессор АСП-7</label>
     <description>Аппаратный индексатор опыта и нейронного сна для длительного дежурства.</description>
@@ -431,7 +463,7 @@
     </stages>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>ZDT4_DecryptorTransceiver</defName>
     <label>дешифратор-трансивер ЗДТ-4</label>
     <description>Внешний височно-теменной РЭБ-модуль для дистанционного выжигания электроники.</description>
@@ -454,7 +486,7 @@
     </comps>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>ZDT4_BurnoutActive</defName>
     <label>выжигание ЗДТ-4</label>
     <description>Периодический ЭМИ- и термический урон от направленного взлома.</description>
@@ -468,7 +500,7 @@
     </comps>
   </HediffDef>
 
-  <HediffDef>
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>ZDT4_TransceiverOverload</defName>
     <label>перегрузка трансивера</label>
     <description>Обратная наводка блокирует способности ЗДТ-4 и восстановление зарядов.</description>

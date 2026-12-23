@@ -4,14 +4,15 @@ RimWorld 1.7 implant mod with Combat Extended support. Requires Harmony and Comb
 
 ## Implants
 
-- **Силовой эндоскелет «Апогей»** — spine implant; adds 20% consciousness, 25% global work speed, 33% movement speed, 60 kg carry weight, 35 bulk, 6 mm RHA body-part protection and reduces incoming damage to 75%. Its abilities are a 3-charge Hydro Dash (one charge recharged every 40 seconds) and a 15-second Neuro-Stimulation with 15% stronger bonuses.
+- **Силовой эндоскелет «Апогей»** — spine implant; adds 20% consciousness and multiplies movement and global work speed by 1.25, adds 60 kg carry weight and 35 bulk, grants 6 mm RHA body-part protection, and reduces incoming damage to 75%. Its abilities are a 3-charge Hydro Dash (one charge recharged every 40 seconds) and a 15-second Neuro-Stimulation with 15% stronger bonuses.
 - **Изотопный суб-насос «Тандем» / РГН-2 «Дублер»** — это один и тот же heart implant под новым и прежним названием; raises blood pumping and pain-shock threshold and reduces bleeding. Its emergency circuit can intercept a lethal event once per 24 hours, then applies a six-hour recovery effect.
 - **Нейро-реактор «Поток»** — brain implant; adds consciousness and global work speed. Combat kills trigger a 20-minute combat surge; expiry causes neuro-exhaustion.
-- **Рука богоманта** — искусственная кисть с 200% эффективностью и +25% к парированию; обычные успешные удары наносят дополнительные 32 режущего и 8 термического урона с пробитием 28 мм RHA.
+- **Рука богомола** — искусственная кисть с 200% эффективностью и +25% к парированию; предоставляет отдельный удар рукой вместо укуса: 32 режущего и 8 термического урона с пробитием 28 мм RHA.
 - **ТХР-9**, **ИПУ-4**, **ШОП-2 «Бастион»**, **КСЛ-3** и **АСП-7** — дополнительные органы и протезы для питания, гранатометной поддержки, стабилизации и нейронной производительности. ИПУ-4 стреляет внутренней 40-мм ракетой и автоматически перезаряжается за 2,2 секунды, не используя боеприпасы из инвентаря.
-- **ЗДТ-4** — височно-теменной РЭБ-модуль с ЭМИ-выжиганием механоидов, турелей и электронных имплантов.
+- **ЗДТ-4** — височно-теменной РЭБ-модуль с длительной анимацией ЭМИ-выжигания механоидов, турелей, Апогея и других электронных имплантов.
 - **Визуальные эффекты** — анимированные импульсы нейростимуляции, выжигания ЗДТ-4 и след гидро-рывка.
 - **Способности** — отдельные иконки; перезарядка и заряды отображаются штатным интерфейсом RimWorld.
+- Все импланты и связанные эффекты окрашены в цвет `#99004C` на вкладке здоровья.
 
 Research unlocks and localized text are intentionally minimal. Install the mod after Harmony and Combat Extended.
 

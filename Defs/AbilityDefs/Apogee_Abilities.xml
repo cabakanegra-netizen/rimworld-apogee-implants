@@ -76,6 +76,7 @@
     <iconPath>UI/Abilities/IPU4_Salvo</iconPath>
     <cooldownTicksRange>132</cooldownTicksRange>
     <charges>1</charges>
+    <targetRequired>true</targetRequired>
     <verbProperties>
       <verbClass>Verb_CastAbility</verbClass>
       <range>32</range>
@@ -100,6 +101,7 @@
     <cooldownTicksRange>833</cooldownTicksRange>
     <charges>3</charges>
     <cooldownPerCharge>true</cooldownPerCharge>
+    <targetRequired>true</targetRequired>
     <verbProperties>
       <verbClass>Verb_CastAbility</verbClass>
       <range>45</range>

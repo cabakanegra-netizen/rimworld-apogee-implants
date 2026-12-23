@@ -149,7 +149,7 @@
 
   <RecipeDef ParentName="Recipe_Surgery">
     <defName>Apogee_InstallMantisHand</defName>
-    <label>установить руку богоманта</label>
+    <label>установить руку богомола</label>
     <jobString>заменяет кисть</jobString>
     <workAmount>18000</workAmount>
     <workSkill>Medicine</workSkill>

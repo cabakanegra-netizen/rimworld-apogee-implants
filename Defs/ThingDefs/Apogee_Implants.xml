@@ -104,7 +104,7 @@
 
   <ThingDef ParentName="BodyPartBionicBase">
     <defName>Apogee_MantisHandItem</defName>
-    <label>рука богоманта</label>
+    <label>рука богомола</label>
     <description>Кибернетическая конечность с приводом повышенной мощности и встроенным режущим клинком.</description>
     <statBases>
       <MarketValue>4800</MarketValue>
