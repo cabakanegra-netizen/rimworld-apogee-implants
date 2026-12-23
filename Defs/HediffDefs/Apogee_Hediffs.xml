@@ -10,11 +10,12 @@
     <stages>
       <li>
         <statOffsets>
-          <MoveSpeed>0.08</MoveSpeed>
+          <MoveSpeed>0.33</MoveSpeed>
           <HungerRateMultiplier>0.2</HungerRateMultiplier>
           <BodyPartSharpArmor>6</BodyPartSharpArmor>
           <CarryWeight>60</CarryWeight>
           <CarryBulk>35</CarryBulk>
+          <WorkSpeedGlobal>0.25</WorkSpeedGlobal>
         </statOffsets>
         <capMods>
           <li>
@@ -348,7 +349,7 @@
   <HediffDef>
     <defName>Apogee_MantisHand</defName>
     <label>рука богоманта</label>
-    <description>Искусственная рука с полной прочностью конечности, эффективностью 200%, силовым клинком и усиленным парированием.</description>
+    <description>Искусственная рука с эффективностью 200%, +25% к парированию и усиленным режущим ударом в ближнем бою.</description>
     <hediffClass>Hediff_AddedPart</hediffClass>
     <isBad>false</isBad>
     <addedPartProps>
@@ -362,11 +363,6 @@
         </statOffsets>
       </li>
     </stages>
-    <comps>
-      <li Class="Verse.HediffCompProperties_GiveAbility">
-        <abilityDef>Apogee_MantisStrike</abilityDef>
-      </li>
-    </comps>
   </HediffDef>
 
   <HediffDef>

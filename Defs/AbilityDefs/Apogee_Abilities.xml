@@ -93,27 +93,6 @@
   </AbilityDef>
 
   <AbilityDef>
-    <defName>Apogee_MantisStrike</defName>
-    <label>удар руки богоманта</label>
-    <description>Удар по соседней цели: 32 ед. режущего урона и 8 ед. термического урона, пробитие брони 28 мм RHA. Перезарядка 1,15 секунды.</description>
-    <cooldownTicksRange>69</cooldownTicksRange>
-    <verbProperties>
-      <verbClass>Verb_CastAbility</verbClass>
-      <range>1.9</range>
-      <warmupTime>0</warmupTime>
-      <targetParams>
-        <canTargetPawns>true</canTargetPawns>
-        <canTargetBuildings>false</canTargetBuildings>
-        <canTargetLocations>false</canTargetLocations>
-        <canTargetItems>false</canTargetItems>
-      </targetParams>
-    </verbProperties>
-    <comps>
-      <li Class="ApogeeImplants.CompProperties_MantisStrike" />
-    </comps>
-  </AbilityDef>
-
-  <AbilityDef>
     <defName>ZDT4_Burnout</defName>
     <label>направленный взлом / выжигание</label>
     <description>Электромагнитное выжигание механоидов, турелей и электронных имплантов на дистанции до 45 клеток.</description>

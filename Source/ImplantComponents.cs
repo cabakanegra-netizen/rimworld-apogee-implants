@@ -248,41 +248,23 @@ namespace ApogeeImplants
             if (charges == null || charges.Charges <= 0)
                 return;
 
+            IntVec3 origin = pawn.Position;
             Map map = pawn.Map;
-            PawnFlyer flyer = PawnFlyer.MakeFlyer(
-                ThingDefOf.Apogee_HydroDashFlyer, pawn, landing, null, null, false,
-                null, parent, target);
-            if (!(flyer is PawnFlyer_HydroDash dashFlyer) || !charges.ConsumeCharge())
+            if (!charges.ConsumeCharge())
                 return;
 
-            dashFlyer.SetImpactTarget(pawn, target.Pawn);
-            FleckMaker.ThrowDustPuff(pawn.Position, map, 1.5f);
-            GenSpawn.Spawn(flyer, landing, map);
+            pawn.pather.StopDead();
+            pawn.Position = landing;
+            pawn.Notify_Teleported();
+            FleckMaker.ThrowDustPuff(origin, map, 1.5f);
+            ImplantVisualEffects.PlayHydroDashTrail(origin, landing, map);
             FleckMaker.ThrowDustPuff(landing, map, 1.5f);
-        }
-    }
-
-    public sealed class PawnFlyer_HydroDash : PawnFlyer
-    {
-        private Pawn attacker;
-        private Pawn target;
-
-        public void SetImpactTarget(Pawn caster, Pawn victim)
-        {
-            attacker = caster;
-            target = victim;
-        }
-
-        protected override void RespawnPawn()
-        {
-            base.RespawnPawn();
-            if (attacker == null || target == null || !target.Spawned
-                || attacker.Map != target.Map || attacker.Position.DistanceTo(target.Position) > 1.9f)
-                return;
-
-            StatDef unarmedDamage = DefDatabase<StatDef>.GetNamedSilentFail("UnarmedDamage");
-            float damage = unarmedDamage == null ? 10f : attacker.GetStatValue(unarmedDamage);
-            target.TakeDamage(new DamageInfo(DamageDefOf.Blunt, damage * 2f, 6f, -1f, attacker));
+            if (target.Pawn != null)
+            {
+                StatDef unarmedDamage = DefDatabase<StatDef>.GetNamedSilentFail("UnarmedDamage");
+                float damage = unarmedDamage == null ? 10f : pawn.GetStatValue(unarmedDamage);
+                target.Pawn.TakeDamage(new DamageInfo(DamageDefOf.Blunt, damage * 2f, 6f, -1f, pawn));
+            }
         }
     }
 
@@ -445,35 +427,6 @@ namespace ApogeeImplants
             Projectile projectile = (Projectile)GenSpawn.Spawn(
                 ThingDefOf.IPU4_Projectile_Bomb, pawn.Position, pawn.Map);
             projectile.Launch(pawn, pawn.DrawPos, target, target, ProjectileHitFlags.IntendedTarget);
-        }
-    }
-
-    public sealed class CompProperties_MantisStrike : CompProperties_AbilityEffect
-    {
-        public CompProperties_MantisStrike() => compClass = typeof(CompAbilityEffect_MantisStrike);
-    }
-
-    public sealed class CompAbilityEffect_MantisStrike : CompAbilityEffect
-    {
-        public override bool Valid(LocalTargetInfo target, bool showMessages = true)
-        {
-            Pawn pawn = parent.pawn;
-            return target.Pawn != null && target.Pawn.HostileTo(pawn)
-                && pawn.Position.DistanceTo(target.Cell) <= 1.9f
-                && base.Valid(target, showMessages);
-        }
-
-        public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
-        {
-            Pawn pawn = parent.pawn;
-            Pawn victim = target.Pawn;
-            if (victim == null || !victim.Spawned || pawn.Position.DistanceTo(victim.Position) > 1.9f)
-                return;
-
-            victim.TakeDamage(new DamageInfo(DamageDefOf.Cut, 32f, 28f, -1f, pawn));
-            victim.TakeDamage(new DamageInfo(DamageDefOf.Burn, 8f, 28f, -1f, pawn));
-            FleckMaker.ThrowLightningGlow(victim.DrawPos, victim.Map, 1.15f);
-            FleckMaker.ThrowMicroSparks(victim.DrawPos, victim.Map);
         }
     }
 
@@ -673,6 +626,25 @@ namespace ApogeeImplants
             FleckMaker.Static(pawn.DrawPos, pawn.Map, fleck, scale);
         }
 
+        public static void PlayHydroDashTrail(IntVec3 origin, IntVec3 destination, Map map)
+        {
+            if (map == null)
+                return;
+
+            Vector3 start = origin.ToVector3Shifted();
+            Vector3 end = destination.ToVector3Shifted();
+            float angle = (float)(Math.Atan2(end.x - start.x, end.z - start.z) * 180.0 / Math.PI);
+            for (int frame = 0; frame < 5; frame++)
+            {
+                float fraction = (frame + 0.5f) / 5f;
+                Vector3 position = start + (end - start) * fraction;
+                FleckDef fleck = DefDatabase<FleckDef>.GetNamed("Apogee_HydroDash" + frame);
+                FleckCreationData data = FleckMaker.GetDataStatic(position, map, fleck, 1f);
+                data.rotation = angle;
+                map.flecks.CreateFleck(data);
+            }
+        }
+
     }
 
     [StaticConstructorOnStartup]
@@ -725,6 +697,31 @@ namespace ApogeeImplants
         }
     }
 
+    [HarmonyPatch(typeof(Verb_MeleeAttackDamage), "ApplyMeleeDamageToTarget")]
+    internal static class MantisHandMeleePatch
+    {
+        private static void Postfix(
+            Verb_MeleeAttackDamage __instance,
+            LocalTargetInfo target,
+            DamageWorker.DamageResult __result)
+        {
+            Pawn attacker = __instance.CasterPawn;
+            Pawn victim = target.Pawn;
+            if (__result.totalDamageDealt <= 0f || attacker?.health == null
+                || victim?.health == null
+                || !attacker.health.hediffSet.HasHediff(HediffDefOf.Apogee_MantisHand))
+                return;
+
+            victim.TakeDamage(new DamageInfo(DamageDefOf.Cut, 32f, 28f, -1f, attacker));
+            victim.TakeDamage(new DamageInfo(DamageDefOf.Burn, 8f, 28f, -1f, attacker));
+            if (victim.Spawned)
+            {
+                FleckMaker.ThrowLightningGlow(victim.DrawPos, victim.Map, 1.15f);
+                FleckMaker.ThrowMicroSparks(victim.DrawPos, victim.Map);
+            }
+        }
+    }
+
     [HarmonyPatch(typeof(Hediff_Injury), "get_BleedRate")]
     internal static class TandemBleedRatePatch
     {
@@ -745,6 +742,7 @@ namespace ApogeeImplants
     internal static class HediffDefOf
     {
         public static HediffDef Apogee_Endoskeleton;
+        public static HediffDef Apogee_MantisHand;
         public static HediffDef Apogee_NeuroStimActive;
         public static HediffDef Apogee_NeuroStimBurst;
         public static HediffDef Apogee_OverloadTierOne;
@@ -772,7 +770,6 @@ namespace ApogeeImplants
     internal static class ThingDefOf
     {
         public static ThingDef IPU4_Projectile_Bomb;
-        public static ThingDef Apogee_HydroDashFlyer;
 
         static ThingDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(ThingDefOf));
     }

@@ -124,19 +124,6 @@
     </techHediffsTags>
   </ThingDef>
 
-  <ThingDef ParentName="BasePawnFlyer">
-    <defName>Apogee_HydroDashFlyer</defName>
-    <thingClass>ApogeeImplants.PawnFlyer_HydroDash</thingClass>
-    <label>гидравлический рывок</label>
-    <tickerType>Normal</tickerType>
-    <alwaysHaulable>false</alwaysHaulable>
-    <pawnFlyer>
-      <flightSpeed>40</flightSpeed>
-      <flightDurationMin>0.2</flightDurationMin>
-      <heightFactor>0.25</heightFactor>
-    </pawnFlyer>
-  </ThingDef>
-
   <ThingDef ParentName="BaseBullet">
     <defName>IPU4_Projectile_Bomb</defName>
     <thingClass>Projectile_Explosive</thingClass>
