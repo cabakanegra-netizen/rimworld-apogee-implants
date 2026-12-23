@@ -7,9 +7,13 @@
   <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>Apogee_Endoskeleton</defName>
     <label>силовой эндоскелет «Апогей»</label>
-    <description>Усиленный эндоскелет, закрепленный на позвоночнике. Встроенные гидравлические приводы увеличивают грузоподъемность, но повышают потребность в пище.</description>
-    <hediffClass>HediffWithComps</hediffClass>
+    <description>Усиленный эндоскелет с эффективностью 150%, закрепленный на позвоночнике. Встроенные гидравлические приводы увеличивают грузоподъемность, но повышают потребность в пище.</description>
+    <hediffClass>Hediff_AddedPart</hediffClass>
     <isBad>false</isBad>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.5</partEfficiency>
+    </addedPartProps>
     <stages>
       <li>
         <statOffsets>
@@ -347,13 +351,15 @@
       </li>
       <li Class="Verse.HediffCompProperties_VerbGiver">
         <tools>
-          <li>
+          <li Class="CombatExtended.ToolCE">
             <label>удар пусковой руки</label>
             <capacities>
               <li>Blunt</li>
             </capacities>
             <power>22</power>
             <armorPenetration>16</armorPenetration>
+            <armorPenetrationSharp>16</armorPenetrationSharp>
+            <armorPenetrationBlunt>16</armorPenetrationBlunt>
             <cooldownTime>1.15</cooldownTime>
           </li>
         </tools>
@@ -375,13 +381,15 @@
     <comps>
       <li Class="Verse.HediffCompProperties_VerbGiver">
         <tools>
-          <li>
+          <li Class="CombatExtended.ToolCE">
             <label>удар рукой богомола</label>
             <capacities>
               <li>Cut</li>
             </capacities>
             <power>32</power>
             <armorPenetration>28</armorPenetration>
+            <armorPenetrationSharp>28</armorPenetrationSharp>
+            <armorPenetrationBlunt>28</armorPenetrationBlunt>
             <cooldownTime>1.15</cooldownTime>
             <extraMeleeDamages>
               <li>

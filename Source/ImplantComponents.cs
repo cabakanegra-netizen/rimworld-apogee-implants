@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
@@ -42,6 +43,16 @@ namespace ApogeeImplants
             if (charges < Props.maxCharges)
                 nextChargeTick = Find.TickManager.TicksGame + Props.rechargeTicks;
             return true;
+        }
+
+        public override void Notify_PawnPostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
+        {
+            Pawn pawn = parent.pawn;
+            if (pawn?.health?.summaryHealth != null
+                && pawn.health.summaryHealth.SummaryHealthPercent <= 0.67f)
+            {
+                TandemEmergencyActivation.TryActivate(pawn);
+            }
         }
 
         public override void CompExposeData()
@@ -637,6 +648,16 @@ namespace ApogeeImplants
 
     internal static class ImplantVisualEffects
     {
+        private sealed class IPU4ImpactAnimation
+        {
+            public Map Map;
+            public IntVec3 Position;
+            public int Frame;
+            public int NextTick;
+        }
+
+        private static readonly List<IPU4ImpactAnimation> IPU4ImpactAnimations = new();
+
         public static void PlayAttachedFrame(Pawn pawn, string animation, int frame, float scale, Vector3 offset)
         {
             if (pawn.Map == null)
@@ -667,7 +688,7 @@ namespace ApogeeImplants
 
             Vector3 start = origin.ToVector3Shifted();
             Vector3 end = destination.ToVector3Shifted();
-            float angle = (float)(Math.Atan2(end.z - start.z, end.x - start.x) * 180.0 / Math.PI);
+            float angle = (float)(Math.Atan2(start.z - end.z, end.x - start.x) * 180.0 / Math.PI);
             for (int frame = 0; frame < 5; frame++)
             {
                 float fraction = (frame + 0.5f) / 5f;
@@ -676,6 +697,39 @@ namespace ApogeeImplants
                 FleckCreationData data = FleckMaker.GetDataStatic(position, map, fleck, 1f);
                 data.rotation = angle;
                 map.flecks.CreateFleck(data);
+            }
+        }
+
+        public static void StartIPU4ImpactAnimation(Map map, IntVec3 position)
+        {
+            IPU4ImpactAnimations.Add(new IPU4ImpactAnimation
+            {
+                Map = map,
+                Position = position,
+                NextTick = Find.TickManager.TicksGame
+            });
+        }
+
+        public static void TickIPU4ImpactAnimations(Map map)
+        {
+            int now = Find.TickManager.TicksGame;
+            for (int i = IPU4ImpactAnimations.Count - 1; i >= 0; i--)
+            {
+                IPU4ImpactAnimation animation = IPU4ImpactAnimations[i];
+                if (animation.Map != map)
+                    continue;
+                if (animation.Frame >= 8)
+                {
+                    IPU4ImpactAnimations.RemoveAt(i);
+                    continue;
+                }
+                if (now < animation.NextTick)
+                    continue;
+
+                FleckDef fleck = DefDatabase<FleckDef>.GetNamed("Apogee_IPU4Impact" + animation.Frame);
+                FleckMaker.Static(animation.Position.ToVector3Shifted(), map, fleck, 1f);
+                animation.Frame++;
+                animation.NextTick = now + 2;
             }
         }
 
@@ -721,13 +775,63 @@ namespace ApogeeImplants
                 }
             }
 
-            Hediff pump = __instance.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.Tandem_IsotopePump);
+            return !TandemEmergencyActivation.TryActivate(__instance);
+        }
+    }
+
+    internal static class TandemEmergencyActivation
+    {
+        public static bool TryActivate(Pawn pawn)
+        {
+            Hediff pump = pawn?.health?.hediffSet.GetFirstHediffOfDef(HediffDefOf.Tandem_IsotopePump);
             HediffComp_TandemPump emergency = pump?.TryGetComp<HediffComp_TandemPump>();
             if (emergency == null || !emergency.TryEmergencySave())
-                return true;
+                return false;
 
-            Messages.Message("Tandem emergency circuit engaged.", __instance, MessageTypeDefOf.PositiveEvent, historical: false);
-            return false;
+            Messages.Message("Tandem emergency circuit engaged.", pawn, MessageTypeDefOf.PositiveEvent, historical: false);
+            return true;
+        }
+    }
+
+    [HarmonyPatch]
+    internal static class TandemDownedPatch
+    {
+        private static System.Reflection.MethodBase TargetMethod() =>
+            AccessTools.Method(typeof(Pawn), "Notify_Downed");
+
+        private static void Postfix(Pawn __instance) =>
+            TandemEmergencyActivation.TryActivate(__instance);
+    }
+
+    [HarmonyPatch(typeof(Map), "MapUpdate")]
+    internal static class IPU4ImpactAnimationTickPatch
+    {
+        private static void Postfix(Map __instance) =>
+            ImplantVisualEffects.TickIPU4ImpactAnimations(__instance);
+    }
+
+    [HarmonyPatch(typeof(Projectile_Explosive), "Impact")]
+    internal static class IPU4ProjectileImpactPatch
+    {
+        private struct ImpactContext
+        {
+            public Map map;
+            public IntVec3 position;
+        }
+
+        private static void Prefix(Projectile_Explosive __instance, Thing hitThing, out ImpactContext __state)
+        {
+            __state = new ImpactContext
+            {
+                map = __instance.Map,
+                position = hitThing?.Position ?? __instance.Position
+            };
+        }
+
+        private static void Postfix(Projectile_Explosive __instance, ImpactContext __state)
+        {
+            if (__instance.def?.defName == "IPU4_Projectile_Bomb" && __state.map != null)
+                ImplantVisualEffects.StartIPU4ImpactAnimation(__state.map, __state.position);
         }
     }
 
