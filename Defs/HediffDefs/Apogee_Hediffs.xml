@@ -62,7 +62,7 @@
       <li>
         <minSeverity>0</minSeverity>
         <statOffsets>
-          <MoveSpeed>0.69</MoveSpeed>
+          <MoveSpeed>1.44</MoveSpeed>
           <AimingDelayFactor>-0.575</AimingDelayFactor>
           <ReloadSpeed>0.575</ReloadSpeed>
           <Suppressability>-1.15</Suppressability>
@@ -135,7 +135,7 @@
   <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>Tandem_IsotopePump</defName>
     <label>изотопный суб-насос «Тандем» / РГН-2 «Дублер»</label>
-    <description>РГН-2 «Дублер», ранее «Тандем»: сердечный насос с резервным микронасосом. Поддерживает кровообращение под нагрузкой и автоматически пережимает поврежденные сосуды. Рабочее давление: 12 МПа.</description>
+    <description>РГН-2 «Дублер», ранее «Тандем»: сердечный насос с резервным микронасосом. Повышает кровообращение до 160% и автоматически пережимает поврежденные сосуды. Рабочее давление: 12 МПа.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <stages>
@@ -148,7 +148,7 @@
         <capMods>
           <li>
             <capacity>BloodPumping</capacity>
-            <offset>0.35</offset>
+            <offset>0.6</offset>
           </li>
         </capMods>
       </li>
@@ -325,12 +325,12 @@
   <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>IPU4_LauncherArm</defName>
     <label>интегрированная пусковая установка ИПУ-4</label>
-    <description>Полноценная замена руки с встроенным 40-мм гранатометом и усиленным манипулятором.</description>
+    <description>Полноценная замена руки с эффективностью 175%, встроенным гранатометом 40x46 мм и усиленным манипулятором.</description>
     <hediffClass>Hediff_AddedPart</hediffClass>
     <isBad>false</isBad>
     <addedPartProps>
       <solid>true</solid>
-      <partEfficiency>1.6</partEfficiency>
+      <partEfficiency>1.75</partEfficiency>
     </addedPartProps>
     <stages>
       <li>

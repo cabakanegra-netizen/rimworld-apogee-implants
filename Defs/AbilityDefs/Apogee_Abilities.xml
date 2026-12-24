@@ -30,7 +30,7 @@
   <AbilityDef>
     <defName>Apogee_NeuroStim</defName>
     <label>нейро-стимуляция</label>
-    <description>На 15 секунд повышает сознание, скорость движения, прицеливания и перезарядки на 15%. Повторные применения вызывают нейронную перегрузку.</description>
+    <description>На 15 секунд дает +75% к скорости движения, повышает сознание, прицеливание и перезарядку. Повторные применения вызывают нейронную перегрузку.</description>
     <iconPath>UI/Abilities/Apogee_NeuroStim</iconPath>
     <cooldownTicksRange>900</cooldownTicksRange>
     <targetRequired>false</targetRequired>
@@ -72,7 +72,7 @@
   <AbilityDef>
     <defName>IPU4_Salvo</defName>
     <label>залп ИПУ-4</label>
-    <description>Выстрел встроенной 40-мм ракетой. Она автоматически перезаряжается за 2,2 секунды; боеприпасы из инвентаря не расходуются.</description>
+    <description>Выстрел встроенной 40x46-мм HE-гранатой Combat Extended. Она автоматически перезаряжается за 2,2 секунды; боеприпасы из инвентаря не расходуются.</description>
     <iconPath>UI/Abilities/IPU4_Salvo</iconPath>
     <cooldownTicksRange>132</cooldownTicksRange>
     <charges>1</charges>

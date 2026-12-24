@@ -201,7 +201,7 @@
       <texPath>Things/Mote/Apogee/ApogeeHydroDash0</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
-      <drawSize>(3.0, 0.38)</drawSize>
+      <drawSize>(4.5, 0.58)</drawSize>
     </graphicData>
     <altitudeLayer>MoteOverhead</altitudeLayer>
     <fadeInTime>0.01</fadeInTime>
@@ -214,7 +214,7 @@
       <texPath>Things/Mote/Apogee/ApogeeHydroDash1</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
-      <drawSize>(3.0, 0.38)</drawSize>
+      <drawSize>(4.5, 0.58)</drawSize>
     </graphicData>
     <altitudeLayer>MoteOverhead</altitudeLayer>
     <fadeInTime>0.01</fadeInTime>
@@ -227,7 +227,7 @@
       <texPath>Things/Mote/Apogee/ApogeeHydroDash2</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
-      <drawSize>(3.0, 0.38)</drawSize>
+      <drawSize>(4.5, 0.58)</drawSize>
     </graphicData>
     <altitudeLayer>MoteOverhead</altitudeLayer>
     <fadeInTime>0.01</fadeInTime>
@@ -240,7 +240,7 @@
       <texPath>Things/Mote/Apogee/ApogeeHydroDash3</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
-      <drawSize>(3.0, 0.38)</drawSize>
+      <drawSize>(4.5, 0.58)</drawSize>
     </graphicData>
     <altitudeLayer>MoteOverhead</altitudeLayer>
     <fadeInTime>0.01</fadeInTime>
@@ -253,7 +253,7 @@
       <texPath>Things/Mote/Apogee/ApogeeHydroDash4</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
-      <drawSize>(3.0, 0.38)</drawSize>
+      <drawSize>(4.5, 0.58)</drawSize>
     </graphicData>
     <altitudeLayer>MoteOverhead</altitudeLayer>
     <fadeInTime>0.01</fadeInTime>
@@ -261,107 +261,107 @@
     <fadeOutTime>0.16</fadeOutTime>
   </FleckDef>
   <FleckDef ParentName="FleckBase">
-    <defName>Apogee_IPU4Impact0</defName>
+    <defName>Apogee_ZDT4Burn0</defName>
     <graphicData>
-      <texPath>Things/Mote/Apogee/IPU4Impact0</texPath>
+      <texPath>Things/Mote/Apogee/ZDT4Burn0</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
-      <drawSize>(2.5, 2.5)</drawSize>
+      <drawSize>(2.2, 2.2)</drawSize>
     </graphicData>
     <altitudeLayer>MoteOverhead</altitudeLayer>
     <fadeInTime>0.01</fadeInTime>
     <solidTime>0.01</solidTime>
-    <fadeOutTime>0.04</fadeOutTime>
+    <fadeOutTime>0.08</fadeOutTime>
   </FleckDef>
   <FleckDef ParentName="FleckBase">
-    <defName>Apogee_IPU4Impact1</defName>
+    <defName>Apogee_ZDT4Burn1</defName>
     <graphicData>
-      <texPath>Things/Mote/Apogee/IPU4Impact1</texPath>
+      <texPath>Things/Mote/Apogee/ZDT4Burn1</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
-      <drawSize>(2.5, 2.5)</drawSize>
+      <drawSize>(2.2, 2.2)</drawSize>
     </graphicData>
     <altitudeLayer>MoteOverhead</altitudeLayer>
     <fadeInTime>0.01</fadeInTime>
     <solidTime>0.01</solidTime>
-    <fadeOutTime>0.04</fadeOutTime>
+    <fadeOutTime>0.08</fadeOutTime>
   </FleckDef>
   <FleckDef ParentName="FleckBase">
-    <defName>Apogee_IPU4Impact2</defName>
+    <defName>Apogee_ZDT4Burn2</defName>
     <graphicData>
-      <texPath>Things/Mote/Apogee/IPU4Impact2</texPath>
+      <texPath>Things/Mote/Apogee/ZDT4Burn2</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
-      <drawSize>(2.5, 2.5)</drawSize>
+      <drawSize>(2.2, 2.2)</drawSize>
     </graphicData>
     <altitudeLayer>MoteOverhead</altitudeLayer>
     <fadeInTime>0.01</fadeInTime>
     <solidTime>0.01</solidTime>
-    <fadeOutTime>0.04</fadeOutTime>
+    <fadeOutTime>0.08</fadeOutTime>
   </FleckDef>
   <FleckDef ParentName="FleckBase">
-    <defName>Apogee_IPU4Impact3</defName>
+    <defName>Apogee_ZDT4Burn3</defName>
     <graphicData>
-      <texPath>Things/Mote/Apogee/IPU4Impact3</texPath>
+      <texPath>Things/Mote/Apogee/ZDT4Burn3</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
-      <drawSize>(2.5, 2.5)</drawSize>
+      <drawSize>(2.2, 2.2)</drawSize>
     </graphicData>
     <altitudeLayer>MoteOverhead</altitudeLayer>
     <fadeInTime>0.01</fadeInTime>
     <solidTime>0.01</solidTime>
-    <fadeOutTime>0.04</fadeOutTime>
+    <fadeOutTime>0.08</fadeOutTime>
   </FleckDef>
   <FleckDef ParentName="FleckBase">
-    <defName>Apogee_IPU4Impact4</defName>
+    <defName>Apogee_ZDT4Burn4</defName>
     <graphicData>
-      <texPath>Things/Mote/Apogee/IPU4Impact4</texPath>
+      <texPath>Things/Mote/Apogee/ZDT4Burn4</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
-      <drawSize>(2.5, 2.5)</drawSize>
+      <drawSize>(2.2, 2.2)</drawSize>
     </graphicData>
     <altitudeLayer>MoteOverhead</altitudeLayer>
     <fadeInTime>0.01</fadeInTime>
     <solidTime>0.01</solidTime>
-    <fadeOutTime>0.04</fadeOutTime>
+    <fadeOutTime>0.08</fadeOutTime>
   </FleckDef>
   <FleckDef ParentName="FleckBase">
-    <defName>Apogee_IPU4Impact5</defName>
+    <defName>Apogee_ZDT4Burn5</defName>
     <graphicData>
-      <texPath>Things/Mote/Apogee/IPU4Impact5</texPath>
+      <texPath>Things/Mote/Apogee/ZDT4Burn5</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
-      <drawSize>(2.5, 2.5)</drawSize>
+      <drawSize>(2.2, 2.2)</drawSize>
     </graphicData>
     <altitudeLayer>MoteOverhead</altitudeLayer>
     <fadeInTime>0.01</fadeInTime>
     <solidTime>0.01</solidTime>
-    <fadeOutTime>0.04</fadeOutTime>
+    <fadeOutTime>0.08</fadeOutTime>
   </FleckDef>
   <FleckDef ParentName="FleckBase">
-    <defName>Apogee_IPU4Impact6</defName>
+    <defName>Apogee_ZDT4Burn6</defName>
     <graphicData>
-      <texPath>Things/Mote/Apogee/IPU4Impact6</texPath>
+      <texPath>Things/Mote/Apogee/ZDT4Burn6</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
-      <drawSize>(2.5, 2.5)</drawSize>
+      <drawSize>(2.2, 2.2)</drawSize>
     </graphicData>
     <altitudeLayer>MoteOverhead</altitudeLayer>
     <fadeInTime>0.01</fadeInTime>
     <solidTime>0.01</solidTime>
-    <fadeOutTime>0.04</fadeOutTime>
+    <fadeOutTime>0.08</fadeOutTime>
   </FleckDef>
   <FleckDef ParentName="FleckBase">
-    <defName>Apogee_IPU4Impact7</defName>
+    <defName>Apogee_ZDT4Burn7</defName>
     <graphicData>
-      <texPath>Things/Mote/Apogee/IPU4Impact7</texPath>
+      <texPath>Things/Mote/Apogee/ZDT4Burn7</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
-      <drawSize>(2.5, 2.5)</drawSize>
+      <drawSize>(2.2, 2.2)</drawSize>
     </graphicData>
     <altitudeLayer>MoteOverhead</altitudeLayer>
     <fadeInTime>0.01</fadeInTime>
     <solidTime>0.01</solidTime>
-    <fadeOutTime>0.04</fadeOutTime>
+    <fadeOutTime>0.08</fadeOutTime>
   </FleckDef>
 </Defs>

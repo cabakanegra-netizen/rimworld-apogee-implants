@@ -87,7 +87,7 @@
   <ThingDef ParentName="BodyPartBionicBase">
     <defName>IPU4_LauncherArmItem</defName>
     <label>интегрированная пусковая установка ИПУ-4</label>
-    <description>Тяжелый кибер-протез руки со встроенным 40-мм гранатометом.</description>
+    <description>Тяжелый кибер-протез руки с эффективностью 175% и встроенным гранатометом 40x46 мм.</description>
     <statBases>
       <MarketValue>4200</MarketValue>
       <WorkToMake>55000</WorkToMake>

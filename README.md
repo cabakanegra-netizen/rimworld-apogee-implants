@@ -4,13 +4,13 @@ RimWorld 1.7 implant mod with Combat Extended support. Requires Harmony and Comb
 
 ## Implants
 
-- **Силовой эндоскелет «Апогей»** — spine implant with 150% part efficiency; adds 20% consciousness and multiplies movement and global work speed by 1.25, adds 60 kg carry weight and 35 bulk, grants 6 mm RHA body-part protection, and reduces incoming damage to 75%. Its abilities are a 3-charge Hydro Dash (one charge recharged every 40 seconds) and a 15-second Neuro-Stimulation with 15% stronger bonuses.
-- **Изотопный суб-насос «Тандем» / РГН-2 «Дублер»** — это один и тот же heart implant под новым и прежним названием; raises blood pumping and pain-shock threshold and reduces bleeding. Its emergency circuit triggers after 33% total health loss or when downed, once per 24 hours, then applies a six-hour recovery effect.
+- **Силовой эндоскелет «Апогей»** — spine implant with 150% part efficiency; adds 20% consciousness and multiplies movement and global work speed by 1.25, adds 60 kg carry weight and 35 bulk, grants 6 mm RHA body-part protection, and reduces incoming damage to 75%. Its abilities are a 3-charge Hydro Dash (one charge recharged every 40 seconds) and a 15-second Neuro-Stimulation with +75% movement speed and 15% stronger bonuses.
+- **Изотопный суб-насос «Тандем» / РГН-2 «Дублер»** — это один и тот же heart implant под новым и прежним названием; provides 160% blood pumping, raises pain-shock threshold and reduces bleeding. Its emergency circuit triggers after 33% total health loss or when downed, once per 24 hours, then applies a six-hour recovery effect.
 - **Нейро-реактор «Поток»** — brain implant; adds consciousness and global work speed. Combat kills trigger a 20-minute combat surge; expiry causes neuro-exhaustion.
 - **Рука богомола** — искусственная кисть с 200% эффективностью и +25% к парированию; предоставляет отдельный удар рукой вместо укуса: 32 режущего и 8 термического урона с пробитием 28 мм RHA.
-- **ТХР-9**, **ИПУ-4**, **ШОП-2 «Бастион»**, **КСЛ-3** и **АСП-7** — дополнительные органы и протезы для питания, гранатометной поддержки, стабилизации и нейронной производительности. ИПУ-4 стреляет внутренней 40-мм ракетой и автоматически перезаряжается за 2,2 секунды, не используя боеприпасы из инвентаря.
+- **ТХР-9**, **ИПУ-4**, **ШОП-2 «Бастион»**, **КСЛ-3** и **АСП-7** — дополнительные органы и протезы для питания, гранатометной поддержки, стабилизации и нейронной производительности. ИПУ-4 имеет эффективность 175%, стреляет снарядом 40×46 мм HE с текстурой ракеты и автоматически перезаряжается за 2,2 секунды, не используя боеприпасы из инвентаря.
 - **ЗДТ-4** — височно-теменной РЭБ-модуль с длительной анимацией ЭМИ-выжигания механоидов, турелей, Апогея и других электронных имплантов.
-- **Визуальные эффекты** — анимированные импульсы нейростимуляции, выжигания ЗДТ-4, след гидро-рывка и восьмикадровый эффект попадания ракеты ИПУ-4.
+- **Визуальные эффекты** — анимированные импульсы нейростимуляции, разовый красный импульс при применении ЗДТ-4, эффект выжигания ЗДТ-4 и расширенный след гидро-рывка.
 - **Способности** — отдельные иконки; перезарядка и заряды отображаются штатным интерфейсом RimWorld.
 - Все импланты и связанные эффекты окрашены в цвет `#99004C` на вкладке здоровья.
 

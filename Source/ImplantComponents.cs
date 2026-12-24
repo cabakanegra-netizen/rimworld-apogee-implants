@@ -439,23 +439,90 @@ namespace ApogeeImplants
             if (charge == null || !charge.Ready)
                 return;
 
-            ThingDef projectileDef = DefDatabase<ThingDef>.GetNamedSilentFail("IPU4_Projectile_Bomb");
+            ThingDef projectileDef = DefDatabase<ThingDef>.GetNamedSilentFail("Bullet_40x46mmGrenade_HE");
             if (projectileDef == null)
             {
-                Log.Error("IPU4_Salvo cannot fire: projectile definition IPU4_Projectile_Bomb is missing.");
+                Log.Error("IPU4_Salvo cannot fire: Combat Extended projectile Bullet_40x46mmGrenade_HE is missing.");
                 return;
             }
 
-            Projectile projectile = GenSpawn.Spawn(projectileDef, pawn.Position, pawn.Map) as Projectile;
-            if (projectile == null)
+            object projectileProperties = projectileDef.projectile;
+            Type propertiesType = projectileProperties.GetType();
+            System.Reflection.PropertyInfo trajectoryWorkerProperty =
+                AccessTools.Property(propertiesType, "TrajectoryWorker");
+            Type collisionVerticalType = AccessTools.TypeByName("CombatExtended.CollisionVertical");
+            Type utilityType = AccessTools.TypeByName("CombatExtended.CE_Utility");
+            System.Reflection.ConstructorInfo collisionVerticalConstructor =
+                collisionVerticalType == null ? null
+                    : AccessTools.Constructor(collisionVerticalType, new[] { typeof(Thing) });
+            System.Reflection.FieldInfo shotHeightField =
+                collisionVerticalType == null ? null : AccessTools.Field(collisionVerticalType, "shotHeight");
+            if (trajectoryWorkerProperty == null || collisionVerticalConstructor == null
+                || shotHeightField == null || utilityType == null)
             {
-                Log.Error("IPU4_Salvo failed to spawn its projectile.");
+                Log.Error("IPU4_Salvo cannot fire: Combat Extended trajectory API is unavailable.");
                 return;
             }
+
+            object trajectoryWorker = trajectoryWorkerProperty.GetValue(projectileProperties);
+            if (trajectoryWorker == null)
+            {
+                Log.Error("IPU4_Salvo cannot fire: Combat Extended trajectory worker is missing.");
+                return;
+            }
+            System.Reflection.MethodInfo shotAngleMethod = AccessTools.Method(
+                trajectoryWorker.GetType(),
+                "ShotAngle",
+                new[] { propertiesType, typeof(Vector3), typeof(Vector3), typeof(float?) });
+            System.Reflection.MethodInfo shotRotationMethod = AccessTools.Method(
+                trajectoryWorker.GetType(),
+                "ShotRotation",
+                new[] { propertiesType, typeof(Vector3), typeof(Vector3) });
+            System.Reflection.MethodInfo launchMethod = AccessTools.Method(
+                utilityType,
+                "LaunchProjectileCE",
+                new[]
+                {
+                    typeof(ThingDef), typeof(Vector2), typeof(LocalTargetInfo), typeof(Pawn),
+                    typeof(float), typeof(float), typeof(float), typeof(float)
+                });
+            if (shotAngleMethod == null || shotRotationMethod == null || launchMethod == null)
+            {
+                Log.Error("IPU4_Salvo cannot fire: Combat Extended launch methods are unavailable.");
+                return;
+            }
+
+            object sourceVertical = collisionVerticalConstructor.Invoke(new object[] { pawn });
+            float shotHeight = (float)shotHeightField.GetValue(sourceVertical);
+            Vector3 sourcePosition = pawn.TrueCenter();
+            sourcePosition.y = shotHeight;
+            Vector3 targetPosition = target.Thing != null
+                ? target.Thing.TrueCenter()
+                : target.Cell.ToVector3Shifted();
+            if (target.Thing != null)
+            {
+                object targetVertical = collisionVerticalConstructor.Invoke(new[] { target.Thing });
+                targetPosition.y = (float)shotHeightField.GetValue(targetVertical);
+            }
+
+            float shotAngle = (float)shotAngleMethod.Invoke(
+                trajectoryWorker, new object[] { projectileProperties, sourcePosition, targetPosition, null });
+            float shotRotation = (float)shotRotationMethod.Invoke(
+                trajectoryWorker, new object[] { projectileProperties, sourcePosition, targetPosition });
+            launchMethod.Invoke(null, new object[]
+            {
+                projectileDef,
+                new Vector2(sourcePosition.x, sourcePosition.z),
+                target,
+                pawn,
+                shotAngle,
+                shotRotation,
+                shotHeight,
+                projectileDef.projectile.speed
+            });
 
             charge.Consume();
             FleckMaker.ThrowMicroSparks(pawn.DrawPos, pawn.Map);
-            projectile.Launch(pawn, pawn.DrawPos, target, target, ProjectileHitFlags.IntendedTarget);
         }
     }
 
@@ -566,9 +633,11 @@ namespace ApogeeImplants
                 return;
 
             Thing thing = target.Thing;
+            if (thing?.Map != null)
+                ImplantVisualEffects.StartZDT4ApplicationAnimation(thing.Map, thing.Position);
             if (thing is Pawn victim)
             {
-                victim.stances.stunner.StunFor(600, pawn, addBattleLog: false, showMote: true);
+                victim.stances.stunner.StunFor(600, pawn, addBattleLog: false, showMote: false);
                 Hediff dot = HediffMaker.MakeHediff(HediffDefOf.ZDT4_BurnoutActive, victim);
                 victim.health.AddHediff(dot);
                 HediffComp_ZDT4DoT dotComp = dot.TryGetComp<HediffComp_ZDT4DoT>();
@@ -577,8 +646,6 @@ namespace ApogeeImplants
             else if (thing != null)
             {
                 float perTick = 22.5f;
-                FleckMaker.ThrowLightningGlow(thing.DrawPos, thing.Map, 1.2f);
-                FleckMaker.ThrowMicroSparks(thing.DrawPos, thing.Map);
                 thing.TakeDamage(new DamageInfo(DamageDefOf.Burn, perTick * 10f, 100f,
                     instigator: pawn));
             }
@@ -595,7 +662,7 @@ namespace ApogeeImplants
         private float damage = 7.5f;
         private Thing buildingTarget;
         private int elapsedTicks;
-        private int animationFrame;
+        private int burnAnimationFrame;
 
         public void SetDamage(float value) => damage = value;
 
@@ -609,28 +676,23 @@ namespace ApogeeImplants
         {
             elapsedTicks++;
             Pawn victim = parent?.pawn;
-            if (victim != null && elapsedTicks % 5 == 0)
+            if (victim != null && elapsedTicks % 3 == 0)
             {
                 ImplantVisualEffects.PlayAttachedFrame(
-                    victim, "Apogee_ZDT4Hit", animationFrame, 1.2f, new Vector3(0f, 0.35f, 0f));
-                FleckMaker.ThrowLightningGlow(victim.DrawPos, victim.Map, 1f);
-                FleckMaker.ThrowMicroSparks(victim.DrawPos, victim.Map);
-                animationFrame = (animationFrame + 1) % 5;
+                    victim, "Apogee_ZDT4Burn", burnAnimationFrame, 1.2f, new Vector3(0f, 0.35f, 0f));
+                burnAnimationFrame = (burnAnimationFrame + 1) % 8;
             }
 
             if (elapsedTicks % 60 != 0)
                 return;
             if (buildingTarget != null)
             {
-                FleckMaker.ThrowLightningGlow(buildingTarget.DrawPos, buildingTarget.Map, 1.2f);
-                FleckMaker.ThrowMicroSparks(buildingTarget.DrawPos, buildingTarget.Map);
                 buildingTarget.TakeDamage(new DamageInfo(DamageDefOf.Burn, damage, 100f,
                     instigator: parent?.pawn));
                 return;
             }
             if (victim == null)
                 return;
-            FleckMaker.ThrowMicroSparks(victim.DrawPos, victim.Map);
             victim.TakeDamage(new DamageInfo(DamageDefOf.EMP, damage * 0.5f, 100f,
                 instigator: null));
             victim.TakeDamage(new DamageInfo(DamageDefOf.Burn, damage * 0.5f, 100f,
@@ -642,13 +704,13 @@ namespace ApogeeImplants
             Scribe_Values.Look(ref damage, "damage", 7.5f);
             Scribe_References.Look(ref buildingTarget, "buildingTarget");
             Scribe_Values.Look(ref elapsedTicks, "elapsedTicks", 0);
-            Scribe_Values.Look(ref animationFrame, "animationFrame", 0);
+            Scribe_Values.Look(ref burnAnimationFrame, "burnAnimationFrame", 0);
         }
     }
 
     internal static class ImplantVisualEffects
     {
-        private sealed class IPU4ImpactAnimation
+        private sealed class ZDT4ApplicationAnimation
         {
             public Map Map;
             public IntVec3 Position;
@@ -656,7 +718,7 @@ namespace ApogeeImplants
             public int NextTick;
         }
 
-        private static readonly List<IPU4ImpactAnimation> IPU4ImpactAnimations = new();
+        private static readonly List<ZDT4ApplicationAnimation> ZDT4ApplicationAnimations = new();
 
         public static void PlayAttachedFrame(Pawn pawn, string animation, int frame, float scale, Vector3 offset)
         {
@@ -689,20 +751,23 @@ namespace ApogeeImplants
             Vector3 start = origin.ToVector3Shifted();
             Vector3 end = destination.ToVector3Shifted();
             float angle = (float)(Math.Atan2(start.z - end.z, end.x - start.x) * 180.0 / Math.PI);
-            for (int frame = 0; frame < 5; frame++)
+            for (int segment = 0; segment < 8; segment++)
             {
-                float fraction = (frame + 0.5f) / 5f;
+                float fraction = (segment + 0.5f) / 8f;
                 Vector3 position = start + (end - start) * fraction;
-                FleckDef fleck = DefDatabase<FleckDef>.GetNamed("Apogee_HydroDash" + frame);
+                FleckDef fleck = DefDatabase<FleckDef>.GetNamed("Apogee_HydroDash" + segment % 5);
                 FleckCreationData data = FleckMaker.GetDataStatic(position, map, fleck, 1f);
                 data.rotation = angle;
                 map.flecks.CreateFleck(data);
             }
         }
 
-        public static void StartIPU4ImpactAnimation(Map map, IntVec3 position)
+        public static void StartZDT4ApplicationAnimation(Map map, IntVec3 position)
         {
-            IPU4ImpactAnimations.Add(new IPU4ImpactAnimation
+            if (map == null)
+                return;
+
+            ZDT4ApplicationAnimations.Add(new ZDT4ApplicationAnimation
             {
                 Map = map,
                 Position = position,
@@ -710,26 +775,26 @@ namespace ApogeeImplants
             });
         }
 
-        public static void TickIPU4ImpactAnimations(Map map)
+        public static void TickZDT4ApplicationAnimations(Map map)
         {
             int now = Find.TickManager.TicksGame;
-            for (int i = IPU4ImpactAnimations.Count - 1; i >= 0; i--)
+            for (int i = ZDT4ApplicationAnimations.Count - 1; i >= 0; i--)
             {
-                IPU4ImpactAnimation animation = IPU4ImpactAnimations[i];
+                ZDT4ApplicationAnimation animation = ZDT4ApplicationAnimations[i];
                 if (animation.Map != map)
                     continue;
-                if (animation.Frame >= 8)
+                if (animation.Frame >= 5)
                 {
-                    IPU4ImpactAnimations.RemoveAt(i);
+                    ZDT4ApplicationAnimations.RemoveAt(i);
                     continue;
                 }
                 if (now < animation.NextTick)
                     continue;
 
-                FleckDef fleck = DefDatabase<FleckDef>.GetNamed("Apogee_IPU4Impact" + animation.Frame);
-                FleckMaker.Static(animation.Position.ToVector3Shifted(), map, fleck, 1f);
+                FleckDef fleck = DefDatabase<FleckDef>.GetNamed("Apogee_ZDT4Hit" + animation.Frame);
+                FleckMaker.Static(animation.Position.ToVector3Shifted(), map, fleck, 1.2f);
                 animation.Frame++;
-                animation.NextTick = now + 2;
+                animation.NextTick = now + 3;
             }
         }
 
@@ -804,35 +869,10 @@ namespace ApogeeImplants
     }
 
     [HarmonyPatch(typeof(Map), "MapUpdate")]
-    internal static class IPU4ImpactAnimationTickPatch
+    internal static class ZDT4ApplicationAnimationTickPatch
     {
         private static void Postfix(Map __instance) =>
-            ImplantVisualEffects.TickIPU4ImpactAnimations(__instance);
-    }
-
-    [HarmonyPatch(typeof(Projectile_Explosive), "Impact")]
-    internal static class IPU4ProjectileImpactPatch
-    {
-        private struct ImpactContext
-        {
-            public Map map;
-            public IntVec3 position;
-        }
-
-        private static void Prefix(Projectile_Explosive __instance, Thing hitThing, out ImpactContext __state)
-        {
-            __state = new ImpactContext
-            {
-                map = __instance.Map,
-                position = hitThing?.Position ?? __instance.Position
-            };
-        }
-
-        private static void Postfix(Projectile_Explosive __instance, ImpactContext __state)
-        {
-            if (__instance.def?.defName == "IPU4_Projectile_Bomb" && __state.map != null)
-                ImplantVisualEffects.StartIPU4ImpactAnimation(__state.map, __state.position);
-        }
+            ImplantVisualEffects.TickZDT4ApplicationAnimations(__instance);
     }
 
     [HarmonyPatch]

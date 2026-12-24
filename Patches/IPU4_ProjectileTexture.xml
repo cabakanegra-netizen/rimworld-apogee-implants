@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationReplace">
+    <xpath>/Defs/ThingDef[defName="Bullet_40x46mmGrenade_HE"]/graphicData/texPath</xpath>
+    <value>
+      <texPath>Things/Projectile/Apogee40mm</texPath>
+    </value>
+  </Operation>
+</Patch>
