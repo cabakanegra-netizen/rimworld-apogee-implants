@@ -5,6 +5,24 @@
   </HediffDef>
 
   <HediffDef ParentName="Apogee_ColoredHediffBase">
+    <defName>Apogee_KS3WorkAssist</defName>
+    <label>сопровождение дронов КС-3</label>
+    <description>Дроны комплекса КС-3 помогают носителю выполнять работу.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <statFactors>
+          <WorkSpeedGlobal>1.15</WorkSpeedGlobal>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="ApogeeImplants.HediffCompProperties_KS3WorkAssist" />
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="Apogee_ColoredHediffBase">
     <defName>Apogee_Endoskeleton</defName>
     <label>силовой эндоскелет «Апогей»</label>
     <description>Усиленный эндоскелет с эффективностью 150%, закрепленный на позвоночнике. Встроенные гидравлические приводы увеличивают грузоподъемность, но повышают потребность в пище.</description>

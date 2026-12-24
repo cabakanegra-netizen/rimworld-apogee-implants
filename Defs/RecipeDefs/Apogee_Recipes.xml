@@ -221,4 +221,53 @@
     <addsHediff>ZDT4_DecryptorTransceiver</addsHediff>
     <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
   </RecipeDef>
+
+  <RecipeDef>
+    <defName>Make_Apogee_KS3SwarmBelt</defName>
+    <label>изготовить комплекс сопровождения КС-3 «Рой-1»</label>
+    <description>Собрать пояс управления тремя автономными дронами.</description>
+    <jobString>изготавливает комплекс сопровождения</jobString>
+    <workAmount>30000</workAmount>
+    <workSkill>Crafting</workSkill>
+    <recipeUsers>
+      <li>FabricationBench</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>75</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentSpacer</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Apogee_KS3SwarmBelt>1</Apogee_KS3SwarmBelt>
+    </products>
+    <researchPrerequisite>Apogee_HeavyBionics</researchPrerequisite>
+  </RecipeDef>
 </Defs>

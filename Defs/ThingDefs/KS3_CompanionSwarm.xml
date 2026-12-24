@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef>
+    <defName>Apogee_KS3SwarmBelt</defName>
+    <label>комплекс сопровождения КС-3 «Рой-1»</label>
+    <description>Пояс разворачивает три автономных дрона. Они поддерживают носителя при работе и ведут огонь по враждебным целям. Уничтоженный дрон восстанавливается при наличии двух компонентов и 75 стали.</description>
+    <thingClass>Apparel</thingClass>
+    <category>Item</category>
+    <tickerType>Normal</tickerType>
+    <thingCategories>
+      <li>Apparel</li>
+    </thingCategories>
+    <graphicData>
+      <texPath>Things/Apparel/ApogeeKS3SwarmBelt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8, 1.47)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Mass>4</Mass>
+      <WorkToMake>30000</WorkToMake>
+      <MarketValue>2500</MarketValue>
+    </statBases>
+    <costList>
+      <Steel>75</Steel>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <apparel>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <tags>
+        <li>Spacer</li>
+      </tags>
+    </apparel>
+    <comps>
+      <li Class="ApogeeImplants.CompProperties_KS3Swarm" />
+    </comps>
+    <techLevel>Spacer</techLevel>
+  </ThingDef>
+
+  <ThingDef ParentName="Base6x22mmChargedBullet">
+    <defName>Apogee_KS3_4x22Projectile</defName>
+    <label>электромагнитный снаряд 4x22 мм</label>
+    <graphicData>
+      <texPath>Things/Projectile/Charged/ChargeShot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>10</damageAmountBase>
+      <speed>151</speed>
+      <armorPenetrationSharp>12</armorPenetrationSharp>
+      <armorPenetrationBlunt>20</armorPenetrationBlunt>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>Apogee_KS3Drone</defName>
+    <label>дрон КС-3 «Рой»</label>
+    <thingClass>ApogeeImplants.KS3DroneThing</thingClass>
+    <category>Item</category>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <selectable>true</selectable>
+    <passability>Standable</passability>
+    <graphicData>
+      <texPath>Things/Apparel/ApogeeKS3SwarmBelt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.0, 1.63)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>45</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <Mass>1</Mass>
+    </statBases>
+    <comps>
+      <li Class="ApogeeImplants.CompProperties_KS3DroneAI" />
+    </comps>
+  </ThingDef>
+</Defs>

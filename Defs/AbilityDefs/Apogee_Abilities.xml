@@ -72,10 +72,11 @@
   <AbilityDef>
     <defName>IPU4_Salvo</defName>
     <label>залп ИПУ-4</label>
-    <description>Выстрел встроенной 40x46-мм HE-гранатой Combat Extended. Она автоматически перезаряжается за 2,2 секунды; боеприпасы из инвентаря не расходуются.</description>
+    <description>Выстрел встроенной 40x46-мм HE-гранатой Combat Extended. Два заряда восстанавливаются по одному за 15 секунд; боеприпасы из инвентаря не расходуются.</description>
     <iconPath>UI/Abilities/IPU4_Salvo</iconPath>
-    <cooldownTicksRange>132</cooldownTicksRange>
-    <charges>1</charges>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <charges>2</charges>
+    <cooldownPerCharge>true</cooldownPerCharge>
     <targetRequired>true</targetRequired>
     <verbProperties>
       <verbClass>Verb_CastAbility</verbClass>

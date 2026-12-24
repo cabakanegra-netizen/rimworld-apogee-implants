@@ -380,30 +380,39 @@ namespace ApogeeImplants
 
     public sealed class HediffComp_IPU4Charge : HediffComp
     {
-        private bool ready = true;
-        private int reloadAtTick;
+        private const int MaxCharges = 2;
+        private const int RechargeTicks = 900;
+        private int charges = MaxCharges;
+        private int nextChargeTick;
 
-        public bool Ready => ready;
+        public bool Ready => charges > 0;
 
         public override void CompPostTick(ref float severityAdjustment)
         {
-            if (!ready && Find.TickManager.TicksGame >= reloadAtTick)
+            if (charges < MaxCharges && nextChargeTick > 0
+                && Find.TickManager.TicksGame >= nextChargeTick)
             {
-                ready = true;
-                reloadAtTick = 0;
+                charges++;
+                nextChargeTick = charges < MaxCharges
+                    ? Find.TickManager.TicksGame + RechargeTicks
+                    : 0;
             }
         }
 
         public override void CompExposeData()
         {
-            Scribe_Values.Look(ref ready, "ready", true);
-            Scribe_Values.Look(ref reloadAtTick, "reloadAtTick", 0);
+            Scribe_Values.Look(ref charges, "charges", MaxCharges);
+            Scribe_Values.Look(ref nextChargeTick, "nextChargeTick", 0);
         }
 
         public void Consume()
         {
-            ready = false;
-            reloadAtTick = Find.TickManager.TicksGame + 132;
+            if (charges <= 0)
+                return;
+
+            charges--;
+            if (charges < MaxCharges && nextChargeTick == 0)
+                nextChargeTick = Find.TickManager.TicksGame + RechargeTicks;
         }
     }
 
@@ -446,80 +455,8 @@ namespace ApogeeImplants
                 return;
             }
 
-            object projectileProperties = projectileDef.projectile;
-            Type propertiesType = projectileProperties.GetType();
-            System.Reflection.PropertyInfo trajectoryWorkerProperty =
-                AccessTools.Property(propertiesType, "TrajectoryWorker");
-            Type collisionVerticalType = AccessTools.TypeByName("CombatExtended.CollisionVertical");
-            Type utilityType = AccessTools.TypeByName("CombatExtended.CE_Utility");
-            System.Reflection.ConstructorInfo collisionVerticalConstructor =
-                collisionVerticalType == null ? null
-                    : AccessTools.Constructor(collisionVerticalType, new[] { typeof(Thing) });
-            System.Reflection.FieldInfo shotHeightField =
-                collisionVerticalType == null ? null : AccessTools.Field(collisionVerticalType, "shotHeight");
-            if (trajectoryWorkerProperty == null || collisionVerticalConstructor == null
-                || shotHeightField == null || utilityType == null)
-            {
-                Log.Error("IPU4_Salvo cannot fire: Combat Extended trajectory API is unavailable.");
+            if (!CEProjectileLauncher.TryLaunch(projectileDef, target, pawn))
                 return;
-            }
-
-            object trajectoryWorker = trajectoryWorkerProperty.GetValue(projectileProperties);
-            if (trajectoryWorker == null)
-            {
-                Log.Error("IPU4_Salvo cannot fire: Combat Extended trajectory worker is missing.");
-                return;
-            }
-            System.Reflection.MethodInfo shotAngleMethod = AccessTools.Method(
-                trajectoryWorker.GetType(),
-                "ShotAngle",
-                new[] { propertiesType, typeof(Vector3), typeof(Vector3), typeof(float?) });
-            System.Reflection.MethodInfo shotRotationMethod = AccessTools.Method(
-                trajectoryWorker.GetType(),
-                "ShotRotation",
-                new[] { propertiesType, typeof(Vector3), typeof(Vector3) });
-            System.Reflection.MethodInfo launchMethod = AccessTools.Method(
-                utilityType,
-                "LaunchProjectileCE",
-                new[]
-                {
-                    typeof(ThingDef), typeof(Vector2), typeof(LocalTargetInfo), typeof(Pawn),
-                    typeof(float), typeof(float), typeof(float), typeof(float)
-                });
-            if (shotAngleMethod == null || shotRotationMethod == null || launchMethod == null)
-            {
-                Log.Error("IPU4_Salvo cannot fire: Combat Extended launch methods are unavailable.");
-                return;
-            }
-
-            object sourceVertical = collisionVerticalConstructor.Invoke(new object[] { pawn });
-            float shotHeight = (float)shotHeightField.GetValue(sourceVertical);
-            Vector3 sourcePosition = pawn.TrueCenter();
-            sourcePosition.y = shotHeight;
-            Vector3 targetPosition = target.Thing != null
-                ? target.Thing.TrueCenter()
-                : target.Cell.ToVector3Shifted();
-            if (target.Thing != null)
-            {
-                object targetVertical = collisionVerticalConstructor.Invoke(new[] { target.Thing });
-                targetPosition.y = (float)shotHeightField.GetValue(targetVertical);
-            }
-
-            float shotAngle = (float)shotAngleMethod.Invoke(
-                trajectoryWorker, new object[] { projectileProperties, sourcePosition, targetPosition, null });
-            float shotRotation = (float)shotRotationMethod.Invoke(
-                trajectoryWorker, new object[] { projectileProperties, sourcePosition, targetPosition });
-            launchMethod.Invoke(null, new object[]
-            {
-                projectileDef,
-                new Vector2(sourcePosition.x, sourcePosition.z),
-                target,
-                pawn,
-                shotAngle,
-                shotRotation,
-                shotHeight,
-                projectileDef.projectile.speed
-            });
 
             charge.Consume();
             FleckMaker.ThrowMicroSparks(pawn.DrawPos, pawn.Map);
@@ -616,7 +553,7 @@ namespace ApogeeImplants
             }
             else if (target.Thing != null)
             {
-                if (!(target.Thing is Building_TurretGun))
+                if (target.Thing.def.building?.IsTurret != true)
                     return false;
             }
 
